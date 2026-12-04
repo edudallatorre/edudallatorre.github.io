@@ -30,10 +30,6 @@ text{font-variant-numeric:tabular-nums}
 <g class="r" style="animation-delay:0.55s">
   <text x="48" y="334" font-family="Questrial, system-ui, -apple-system, sans-serif" font-size="19" fill="#101011" fill-opacity=".78">Full-stack developer from Brazil, building</text><text x="48" y="362" font-family="Questrial, system-ui, -apple-system, sans-serif" font-size="19" fill="#101011" fill-opacity=".78">for the web from the UK. I love to share</text><text x="48" y="390" font-family="Questrial, system-ui, -apple-system, sans-serif" font-size="19" fill="#101011" fill-opacity=".78">what I know and learn from the community.</text>
 </g>
-<g class="f" style="animation-delay:0.80s">
-  <text x="48" y="438" font-family="Montserrat, system-ui, -apple-system, sans-serif" font-weight="700" font-size="23" fill="#101011">About me</text>
-  <g><circle class="sh" style="animation-delay:1.60s" cx="199.50799999999998" cy="434" r="21" fill="#101011"/><g class="sk" style="animation-delay:1.60s"><circle cx="199.50799999999998" cy="430" r="20" fill="#FCFBF8" stroke="#101011" stroke-width="2"/><text class="n" x="199.50799999999998" y="436" text-anchor="middle" font-family="Montserrat, system-ui, -apple-system, sans-serif" font-weight="700" font-size="17" fill="#101011">&#8599;</text></g></g>
-</g>
 <g class="f" style="animation-delay:0.20s"><rect x="506.0" y="46.0" width="336" height="382" rx="22.0" fill="#FCFBF8" stroke="#101011" stroke-width="4"/>
   <text x="522" y="74" font-family="Montserrat, system-ui, -apple-system, sans-serif" font-weight="600" font-size="13" fill="#101011" fill-opacity=".6">du@github: ~$ ./portrait.sh</text>
   <rect x="504" y="88" width="340" height="2" fill="#101011"/>
