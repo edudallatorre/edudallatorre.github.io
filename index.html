@@ -543,7 +543,7 @@
   <div class="human" id="human-view" hidden>
     <section class="hero-h sec--papel">
       <div class="wrap">
-        <img class="hero-svg" src="img/hero.svg" width="880" height="504" alt="Eduardo Dalla Torre. Full-stack developer from Brazil, building for the web from Southampton, UK." style="display:block;width:100%;max-width:100%;height:auto">
+        <img class="hero-svg" src="img/hero.svg" width="880" height="504" alt="Eduardo Dalla Torre. Building for a new, AI-first web with AI-assisted and agentic development, AI integrations and whatever comes next." style="display:block;width:100%;max-width:100%;height:auto">
       </div>
     </section>
 
@@ -551,8 +551,8 @@
       <div class="wrap">
         <header class="cabeca">
           <span class="olho">Experience</span>
-          <h2>Ten years from service desk to full stack</h2>
-          <p class="lead">From IT support in Brazil to payments and hospitality platforms in the UK.</p>
+          <h2><span class="anos-tech">10</span> years in tech</h2>
+          <p class="lead">From service desk to full stack: payment gateways, hospitality platforms and, now, AI-assisted development.</p>
         </header>
 
         <div class="painel raias">
@@ -1042,6 +1042,9 @@
       var resetTimer;
       // Keep the copyright year current
       document.querySelectorAll('.ano-atual').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+      // Years in tech, counted from the first tech role (Service Desk at Atos, Feb 2016)
+      var anosTech = Math.floor((Date.now() - new Date(2016, 1, 1)) / (365.25 * 864e5));
+      document.querySelectorAll('.anos-tech').forEach(function (el) { el.textContent = anosTech; });
 
       var toast = document.getElementById('toast');
       var bar = document.querySelector('.bar');
