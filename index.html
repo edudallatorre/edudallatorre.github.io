@@ -112,6 +112,8 @@
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 6px; padding: 4px 10px;
     }
     .copy:hover { border-color: var(--accent); }
+    .copy { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0; }
+    .copy-ico { flex-shrink: 0; }
     body.view-human .copy {
       font: 600 16px/24px "Montserrat", sans-serif; color: #101011; background: #00C96B;
       border: 2px solid var(--h-moldura, #101011); border-radius: 999px; padding: 7px 18px;
@@ -489,6 +491,15 @@
       body.view-human .theme { margin-left: 0; }
     }
     @media (max-width: 560px) { .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; } .tabs button { white-space: nowrap; } }
+    /* Mobile: tabs, copy and theme share one row; copy shows icon + "Copy" */
+    @media (max-width: 720px) {
+      .bar-inner, body.view-human .bar-inner { flex-wrap: nowrap; gap: 8px; }
+      .tabs, body.view-human .tabs { flex: 0 1 auto; min-width: 0; margin-left: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .copy-long { display: none; }
+      .copy, body.view-human .copy { margin-left: auto; padding: 5px 12px; }
+      body.view-human .theme { width: 36px; height: 36px; flex-shrink: 0; }
+    }
 
     @media print {
       .bar, footer, .frontmatter { display: none; }
@@ -507,7 +518,7 @@
         <button role="tab" aria-selected="true" data-view="ai" data-hash="">CV for AI</button>
         <button role="tab" aria-selected="false" data-view="human" data-hash="human">Human view</button>
       </div>
-      <button class="copy" id="copy-md" type="button" aria-live="polite">Copy markdown</button>
+      <button class="copy" id="copy-md" type="button" aria-live="polite" aria-label="Copy markdown CV"><svg class="copy-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span class="copy-label">Copy<span class="copy-long"> markdown</span></span></button>
       <button class="theme" id="theme" type="button" aria-label="Toggle light or dark theme">◐</button>
     </div>
   </nav>
@@ -1014,14 +1025,65 @@
         });
       }
       var resetTimer;
+      var copyLabel = copyBtn.querySelector('.copy-label');
+      // Build Markdown from what is on the page (the CV article), so the copy always matches it
+      function pageMarkdown() {
+        function inline(node) {
+          var out = '';
+          node.childNodes.forEach(function (n) {
+            if (n.nodeType === 3) { out += n.textContent; return; }
+            if (n.nodeType !== 1) return;
+            var t = n.tagName, c = n.classList;
+            if (c.contains('md') || t === 'IMG') return;
+            if (t === 'STRONG' || t === 'B') out += '**' + inline(n).trim() + '**';
+            else if (t === 'EM' || t === 'I') out += '*' + inline(n).trim() + '*';
+            else if (t === 'CODE' || c.contains('when')) out += '`' + n.textContent.trim() + '`';
+            else if (t === 'A') out += '[' + inline(n).trim() + '](' + n.href + ')';
+            else if (t === 'BR') out += '  \n';
+            else out += inline(n);
+          });
+          return out.replace(/\s+/g, ' ');
+        }
+        function block(el, out) {
+          Array.prototype.forEach.call(el.children, function (n) {
+            var t = n.tagName;
+            if (n.classList.contains('frontmatter')) out.push(n.textContent.trim());
+            else if (/^H[1-6]$/.test(t)) out.push('#'.repeat(+t[1]) + ' ' + inline(n).trim());
+            else if (t === 'P') out.push(inline(n).trim());
+            else if (t === 'HR') out.push('---');
+            else if (t === 'UL' || t === 'OL') {
+              out.push(Array.prototype.map.call(n.children, function (li, i) {
+                return (t === 'OL' ? (i + 1) + '. ' : '- ') + inline(li).trim();
+              }).join('\n'));
+            }
+            else if (t === 'TABLE') {
+              var rows = Array.prototype.map.call(n.querySelectorAll('tr'), function (tr) {
+                return '| ' + Array.prototype.map.call(tr.children, function (td) { return inline(td).trim(); }).join(' | ') + ' |';
+              });
+              if (rows.length) rows.splice(1, 0, rows[0].replace(/[^|]+/g, '---'));
+              out.push(rows.join('\n'));
+            }
+            else if (t === 'NAV') {
+              out.push(Array.prototype.map.call(n.querySelectorAll('a'), function (a) {
+                return '[' + a.textContent.trim() + '](' + a.href + ')';
+              }).join(' · '));
+            }
+            else if (t === 'PRE') out.push('```\n' + n.textContent.trim() + '\n```');
+            else if (t !== 'IMG' && t !== 'SCRIPT' && t !== 'STYLE') block(n, out);
+          });
+          return out;
+        }
+        return block(document.getElementById('preview'), []).filter(Boolean).join('\n\n') + '\n';
+      }
+
       copyBtn.addEventListener('click', function () {
-        load('cv.md').then(copyText).then(function () {
-          copyBtn.textContent = 'Copied ✓';
+        Promise.resolve().then(pageMarkdown).then(copyText).then(function () {
+          copyLabel.textContent = 'Copied ✓';
         }).catch(function () {
-          copyBtn.textContent = 'Copy failed';
+          copyLabel.textContent = 'Failed';
         }).then(function () {
           clearTimeout(resetTimer);
-          resetTimer = setTimeout(function () { copyBtn.textContent = 'Copy markdown'; }, 2000);
+          resetTimer = setTimeout(function () { copyLabel.innerHTML = 'Copy<span class="copy-long"> markdown</span>'; }, 2000);
         });
       });
     })();
