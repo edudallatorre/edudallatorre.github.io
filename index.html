@@ -496,8 +496,10 @@
       .bar-inner, body.view-human .bar-inner { flex-wrap: nowrap; gap: 8px; }
       .tabs, body.view-human .tabs { flex: 0 1 auto; min-width: 0; margin-left: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
       .tabs::-webkit-scrollbar { display: none; }
-      .copy-long { display: none; }
-      .copy, body.view-human .copy { margin-left: auto; padding: 5px 12px; }
+      .copy-label { display: none; }
+      .copy.is-done .copy-label { display: inline; }
+      .copy, body.view-human .copy { margin-left: auto; padding: 7px 10px; }
+      .copy.is-done, body.view-human .copy.is-done { padding: 5px 12px; }
       body.view-human .theme { width: 36px; height: 36px; flex-shrink: 0; }
     }
 
@@ -1078,12 +1080,16 @@
 
       copyBtn.addEventListener('click', function () {
         Promise.resolve().then(pageMarkdown).then(copyText).then(function () {
-          copyLabel.textContent = 'Copied ✓';
+          copyLabel.textContent = 'Markdown copied ✓';
         }).catch(function () {
-          copyLabel.textContent = 'Failed';
+          copyLabel.textContent = "Couldn't copy";
         }).then(function () {
+          copyBtn.classList.add('is-done');
           clearTimeout(resetTimer);
-          resetTimer = setTimeout(function () { copyLabel.innerHTML = 'Copy<span class="copy-long"> markdown</span>'; }, 2000);
+          resetTimer = setTimeout(function () {
+            copyBtn.classList.remove('is-done');
+            copyLabel.innerHTML = 'Copy<span class="copy-long"> markdown</span>';
+          }, 2000);
         });
       });
     })();
