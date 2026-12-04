@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eduardo Dalla Torre — CV</title>
+  <meta name="description" content="Eduardo Dalla Torre — Full Stack Developer | AI-Assisted & Agentic Development | Laravel, React, AWS | AI Integrations. Southampton, UK.">
+  <meta name="author" content="Eduardo Dalla Torre">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/icon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/icon-180.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Machine-readable entry points (A2A / LLM friendly) -->
+  <link rel="alternate" type="text/markdown" href="/cv.md" title="CV (Markdown)">
+  <link rel="alternate" type="application/json" href="/.well-known/agent-card.json" title="A2A Agent Card">
+  <link rel="help" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <meta property="og:title" content="Eduardo Dalla Torre — Full Stack Developer">
+  <meta property="og:description" content="AI-Assisted & Agentic Development · Laravel, React, AWS · AI Integrations">
+  <meta property="og:image" content="https://edudallatorre.github.io/img/eduardo-illustration.jpg">
+  <meta property="og:url" content="https://edudallatorre.github.io/">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Eduardo Dalla Torre",
+    "jobTitle": "Full Stack Developer",
+    "description": "Full Stack Developer | AI-Assisted & Agentic Development | Laravel, React, AWS | AI Integrations",
+    "email": "mailto:edudallatorre@gmail.com",
+    "image": "https://edudallatorre.github.io/img/eduardo-illustration.jpg",
+    "url": "https://edudallatorre.github.io/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Southampton", "addressCountry": "GB" },
+    "worksFor": { "@type": "Organization", "name": "Invyte Partners Ltd" },
+    "sameAs": [
+      "https://www.linkedin.com/in/edudallatorre",
+      "https://github.com/edudallatorre"
+    ],
+    "knowsLanguage": ["pt", "en"],
+    "knowsAbout": ["PHP", "Laravel", "Symfony", "React", "Next.js", "JavaScript", "AWS", "Docker", "GitLab", "PostgreSQL", "MariaDB", "REST APIs", "SOAP APIs", "Stripe", "ClearAccept", "Tailwind", "Figma", "UI Design", "AI-assisted development", "Agentic development", "AI integrations"],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Instituto Federal do Paraná (IFPR)" },
+      { "@type": "CollegeOrUniversity", "name": "Universidade Positivo" },
+      { "@type": "EducationalOrganization", "name": "City College Southampton" }
+    ],
+    "award": ["Lixo Amigo / Trash Friend 2018 — Londrina", "Hackathon Health Tech 2018"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@500;600;700;900&family=Questrial&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --paper: #ffffff;
+      --ink: #1d1f23;
+      --muted: #6b6f76;
+      --faint: #a2a6ad;
+      --rule: #e4e2dc;
+      --accent: #0f766e;
+      --accent-soft: #e3f2ef;
+      --code-bg: #f0eee8;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111315; --paper: #17191c; --ink: #e6e6e3; --muted: #9aa0a6; --faint: #5f656c;
+        --rule: #2a2d31; --accent: #5eead4; --accent-soft: #10302c; --code-bg: #222529;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111315; --paper: #17191c; --ink: #e6e6e3; --muted: #9aa0a6; --faint: #5f656c;
+      --rule: #2a2d31; --accent: #5eead4; --accent-soft: #10302c; --code-bg: #222529;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.65 var(--sans);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Editor-style top bar */
+    .bar {
+      position: sticky; top: 0; z-index: 5;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono); font-size: 13px;
+    }
+    .bar-inner {
+      max-width: 860px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .wordmark { display: none; }
+    .tabs { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+    .tabs button, .theme {
+      font: inherit; color: var(--muted); background: transparent;
+      border: 1px solid transparent; border-radius: 6px; padding: 4px 10px; cursor: pointer;
+    }
+    .tabs button[aria-selected="true"] { color: var(--ink); background: var(--paper); border-color: var(--rule); }
+    .copy {
+      font: inherit; color: var(--accent); background: var(--accent-soft); cursor: pointer;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 6px; padding: 4px 10px;
+    }
+    .copy:hover { border-color: var(--accent); }
+    body.view-human .copy {
+      font: 600 16px/24px "Montserrat", sans-serif; color: #101011; background: #00C96B;
+      border: 2px solid var(--h-moldura, #101011); border-radius: 999px; padding: 7px 18px;
+      box-shadow: 0 4px 0 0 var(--h-moldura, #101011);
+      transition: translate .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s cubic-bezier(.22, 1, .36, 1);
+    }
+    body.view-human .copy:hover { translate: 0 1px; box-shadow: 0 3px 0 0 var(--h-moldura, #101011); }
+    body.view-human .copy:active { translate: 0 4px; box-shadow: none; }
+    @media (max-width: 560px) { body.view-human .copy { font-size: 14px; padding: 5px 14px; } }
+    .tabs button:hover, .theme:hover { color: var(--ink); }
+
+    /* Document */
+    main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+    .doc {
+      background: var(--paper); border: 1px solid var(--rule); border-radius: 12px;
+      padding: clamp(24px, 5vw, 56px);
+    }
+    .frontmatter {
+      font-family: var(--mono); font-size: 12.5px; color: var(--faint);
+      margin: 0 0 28px; line-height: 1.6; overflow-x: auto; white-space: pre;
+    }
+    .frontmatter .k { color: var(--muted); }
+    .frontmatter .v { color: var(--accent); }
+
+    h1, h2, h3 { font-family: var(--mono); line-height: 1.25; letter-spacing: -0.01em; }
+    h1 .md, h2 .md, h3 .md { color: var(--faint); font-weight: 400; margin-right: .5ch; user-select: none; }
+    h1 { font-size: clamp(28px, 6vw, 40px); margin: 0 0 8px; font-weight: 700; }
+    h2 { font-size: 20px; margin: 44px 0 16px; font-weight: 700; }
+    h3 { font-size: 16px; margin: 28px 0 4px; font-weight: 500; }
+    h3 .org { color: var(--muted); font-weight: 400; }
+
+    .hero { display: flex; gap: 24px; align-items: center; }
+    .hero img {
+      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--rule); flex-shrink: 0;
+    }
+    .headline { font-size: 17px; margin: 0; }
+    .headline strong { font-weight: 600; }
+    .meta { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+    .links { margin: 16px 0 0; font-family: var(--mono); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .links a::before { content: "["; color: var(--faint); }
+    .links a::after { content: "]"; color: var(--faint); }
+
+    hr { border: 0; height: 1px; background: var(--rule); margin: 40px 0 0; position: relative; }
+    hr::after {
+      content: "---"; position: absolute; left: 0; top: -10px; padding-right: 8px;
+      font-family: var(--mono); font-size: 13px; color: var(--faint); background: var(--paper);
+    }
+
+    p { margin: 0 0 14px; }
+    ul { margin: 8px 0 0; padding-left: 0; list-style: none; }
+    li { position: relative; padding-left: 22px; margin: 4px 0; }
+    li::before { content: "-"; position: absolute; left: 4px; color: var(--faint); font-family: var(--mono); }
+
+    code, .when {
+      font-family: var(--mono); font-size: 13px; background: var(--code-bg);
+      padding: 2px 6px; border-radius: 4px;
+    }
+    .when-line { color: var(--muted); font-size: 14.5px; margin: 2px 0 6px; }
+    .sub { margin-top: 14px; font-weight: 600; }
+    .sub .when { font-weight: 400; margin-left: 6px; }
+
+    .callout {
+      border-left: 3px solid var(--accent); background: var(--accent-soft);
+      padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 0 0 14px;
+    }
+    .callout p:last-child { margin: 0; }
+
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    th { font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    td:first-child { font-weight: 600; white-space: nowrap; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+
+    .agents ul li code { word-break: break-all; }
+
+    pre.raw {
+      margin: 0; white-space: pre-wrap; word-break: break-word;
+      font: 13.5px/1.7 var(--mono); color: var(--ink);
+    }
+    [hidden] { display: none !important; }
+
+    footer { text-align: center; color: var(--faint); font: 12.5px var(--mono); margin-top: 28px; }
+
+    @media (max-width: 640px) {
+      .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .hero img { width: 80px; height: 80px; }
+      .two-col { grid-template-columns: 1fr; }
+      .tabs { margin-left: 0; }
+      td:first-child { white-space: normal; }
+    }
+    /* =====================================================================
+       HUMAN VIEW — WF + AI design system (dallatorre.dev)
+       Bege is the paper; preto is the ink, the frame and the shadow.
+       ===================================================================== */
+    .human {
+      --bege: #FCFBF8; --preto: #101011; --bege-2: #EFEBE0; --roxo-forte: #4B34F7;
+      --verde: #00C96B; --laranja: #FF5E00; --pessego: #FFC2B6; --roxo: #968FFA;
+      --lilas: #BAB7FC; --verde-medio: #92DEAB; --verde-claro: #B6EAC6;
+      --papel: #FCFBF8; --papel-2: #EFEBE0; --papel-pessego: #FFC2B6; --papel-lilas: #BAB7FC;
+      --cartao: #FCFBF8; --moldura: #101011; --linha: var(--moldura); --sobre-cor: #101011;
+      --foco: #4B34F7; --tinta: #101011;
+      --corpo: rgba(16, 16, 17, .78); --apoio: rgba(16, 16, 17, .6);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --r-card: 40px; --r-medio: 32px; --r-pill: 999px;
+      --mont: "Montserrat", system-ui, -apple-system, sans-serif;
+      --ques: "Questrial", system-ui, -apple-system, sans-serif;
+      --dela: "Dela Gothic One", "Montserrat", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .human {
+        --papel: #101011; --papel-2: #19191B; --papel-pessego: #241918; --papel-lilas: #1A192D;
+        --cartao: #1E1E21; --moldura: #FCFBF8; --foco: #BAB7FC; --tinta: #FCFBF8;
+        --corpo: rgba(252, 251, 248, .8); --apoio: rgba(252, 251, 248, .6);
+      }
+    }
+    :root[data-theme="dark"] .human {
+      --papel: #101011; --papel-2: #19191B; --papel-pessego: #241918; --papel-lilas: #1A192D;
+      --cartao: #1E1E21; --moldura: #FCFBF8; --foco: #BAB7FC; --tinta: #FCFBF8;
+      --corpo: rgba(252, 251, 248, .8); --apoio: rgba(252, 251, 248, .6);
+    }
+
+    body.view-human { background: var(--h-papel, #FCFBF8); }
+    .human {
+      background: var(--papel); color: var(--tinta);
+      font: 18px/28px var(--ques); font-variant-numeric: tabular-nums;
+    }
+    .human *:focus-visible, body.view-human .bar *:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+    :where(.human) a { color: inherit; text-decoration: none; }
+    :where(.human) a:hover { text-decoration: none; }
+    :where(.human) p { margin: 0; }
+    :where(.human) ul { margin: 0; padding: 0; list-style: none; }
+    :where(.human) li { padding: 0; margin: 0; }
+    :where(.human) li::before { content: none; }
+
+    .human [id] { scroll-margin-top: 100px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+    .sec { padding: 104px 0; }
+    .sec--papel { background: var(--papel); }
+    .sec--papel-2 { background: var(--papel-2); }
+    .sec--pessego { background: var(--papel-pessego); }
+    .sec--lilas { background: var(--papel-lilas); }
+
+    /* Section header: eye, title, lead — centred, no rule */
+    .cabeca { text-align: center; margin: 0 auto 60px; }
+    .olho {
+      display: inline-block; font: 600 18px/28px var(--mont); color: var(--sobre-cor);
+      background: var(--verde-claro); border: 2px solid var(--moldura); border-radius: var(--r-pill);
+      padding: 2px 16px; box-shadow: 0 3px 0 0 var(--moldura);
+    }
+    .cabeca h2 {
+      font: 700 clamp(30px, 3.6vw, 48px)/1.22 var(--mont); letter-spacing: -.01em;
+      margin: 10px auto 0; max-width: 22ch; color: var(--tinta);
+    }
+    .cabeca .lead { margin: 18px auto 0; max-width: 56ch; color: var(--corpo); }
+
+    /* Panel — the neutral card */
+    .painel {
+      background: var(--cartao); border: 4px solid var(--moldura); border-radius: var(--r-card);
+      box-shadow: 0 12px 0 0 var(--moldura); padding: clamp(28px, 4.4vw, 60px);
+    }
+
+    /* Buttons — pill, 2px frame, 4px hard shadow, sink on click */
+    .btn, .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 600 17px/26px var(--mont); color: var(--sobre-cor);
+      background: var(--verde); border: 2px solid var(--moldura); border-radius: var(--r-pill);
+      padding: 10px 22px; box-shadow: 0 4px 0 0 var(--moldura); cursor: pointer;
+      transition: translate .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .btn-ghost { background: var(--lilas); }
+    .btn:hover, .btn-ghost:hover { translate: 0 1px; box-shadow: 0 3px 0 0 var(--moldura); }
+    .btn:active, .btn-ghost:active { translate: 0 4px; box-shadow: 0 0 0 0 var(--moldura); }
+
+    .tag {
+      display: inline-block; font: 600 14px/20px var(--mont); color: var(--sobre-cor);
+      background: var(--bege); border: 2px solid var(--linha); border-radius: var(--r-pill);
+      padding: 4px 14px;
+    }
+
+    /* Hero */
+    .hero-h { padding: 64px 0 104px; }
+    .hero-card { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .hero-h .olho { font-size: 15px; line-height: 20px; padding: 4px 14px; }
+    .hero-h h1 {
+      font: 900 clamp(40px, 5.6vw, 84px)/1.08 var(--mont); letter-spacing: -.025em;
+      margin: 24px 0 0; color: var(--tinta);
+    }
+    .hero-h h1 .pilula {
+      display: inline-block; margin-top: 10px; padding: 0 .3em .06em;
+      background: var(--verde); color: var(--sobre-cor);
+      border: 3px solid var(--moldura); border-radius: var(--r-pill);
+      box-shadow: 0 8px 0 0 var(--moldura);
+    }
+    .hero-h .lead { font-size: 19px; line-height: 28px; max-width: 48ch; margin-top: 36px; color: var(--corpo); }
+    .hero-h .acoes { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px; }
+    .retrato {
+      border: 4px solid var(--moldura); border-radius: 24px; overflow: hidden; background: var(--bege);
+    }
+    .retrato .cmd {
+      font: 600 13px/20px var(--mont); color: rgba(16, 16, 17, .6);
+      padding: 12px 18px; border-bottom: 2px solid var(--preto);
+    }
+    .retrato img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+
+    /* Lanes (experience) */
+    .raias { padding: 0; overflow: hidden; }
+    .raia { border-top: 2px solid var(--moldura); }
+    .raia:first-child { border-top: 0; }
+    .raia summary {
+      display: grid; grid-template-columns: 52px 1fr 42px; gap: 16px; align-items: center;
+      padding: 24px clamp(20px, 3vw, 36px); cursor: pointer; list-style: none;
+      transition: background .35s var(--ease), padding .35s var(--ease);
+    }
+    .raia summary::-webkit-details-marker { display: none; }
+    .raia summary:hover { background: var(--papel-lilas); padding-left: calc(clamp(20px, 3vw, 36px) + 10px); }
+    .raia .num { font: 600 17px/1 var(--mont); color: var(--apoio); }
+    .raia h3 { font: 600 clamp(18px, 1.7vw, 24px)/1.28 var(--mont); margin: 0; color: var(--tinta); }
+    .raia .onde { font: 400 16px/1.45 var(--ques); color: var(--apoio); margin-top: 4px; }
+    .raia .quando { margin-left: 4px; }
+    .ico {
+      width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--bege); color: var(--preto); border: 2px solid var(--moldura);
+      box-shadow: 0 4px 0 0 var(--moldura); font: 700 20px/1 var(--mont);
+      transition: rotate .35s var(--ease), translate .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .raia summary:hover .ico { rotate: 90deg; }
+    .raia[open] .ico { rotate: 45deg; }
+    .raia .corpo-raia { padding: 0 clamp(20px, 3vw, 36px) 28px calc(clamp(20px, 3vw, 36px) + 68px); }
+    .raia .corpo-raia ul { display: grid; gap: 8px; }
+    .raia .corpo-raia li {
+      font: 400 17px/1.45 var(--ques); color: var(--corpo); padding-left: 22px; position: relative;
+    }
+    .raia .corpo-raia li::before {
+      content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--verde); border: 2px solid var(--linha);
+    }
+    .raia .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .raia .sub-papel { font: 600 17px/1.3 var(--mont); color: var(--tinta); margin: 18px 0 8px; }
+    .raia .sub-papel:first-child { margin-top: 0; }
+    /* Highlight lane: current role */
+    .raia--destaque summary, .raia--destaque .corpo-raia { background: var(--verde-claro); }
+    .raia--destaque { --linha: var(--preto); }
+    .raia--destaque h3, .raia--destaque .num, .raia--destaque .onde,
+    .raia--destaque .corpo-raia li, .raia--destaque .sub-papel { color: var(--sobre-cor); }
+    .raia--destaque .num, .raia--destaque .onde { opacity: .7; }
+    .raia--destaque summary:hover { background: var(--verde-claro); }
+    .raia--destaque summary:hover .ico { rotate: 0deg; }
+    .raia--destaque[open] summary:hover .ico, .raia--destaque[open] .ico { rotate: 45deg; }
+
+    /* Colour cards & tiles */
+    .cor {
+      --linha: var(--preto); color: var(--sobre-cor);
+      border: 4px solid var(--moldura); border-radius: var(--r-medio);
+      box-shadow: 0 5px 0 0 var(--moldura); padding: 28px;
+      transition: rotate .3s var(--ease), translate .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .cor:nth-child(odd) { rotate: -1.2deg; }
+    .cor:nth-child(even) { rotate: 1.4deg; }
+    .cor:nth-child(3n) { rotate: -1.8deg; }
+    .cor:hover { rotate: 0deg; }
+    .cor h3 { font: 600 clamp(22px, 2vw, 28px)/1.15 var(--mont); margin: 0 0 16px; }
+    .cor p, .cor li { font: 400 17px/1.45 var(--ques); color: rgba(16, 16, 17, .78); }
+    .c-verde { background: var(--verde); } .c-laranja { background: var(--laranja); }
+    .c-pessego { background: var(--pessego); } .c-roxo { background: var(--roxo); }
+    .c-lilas { background: var(--lilas); } .c-verde-medio { background: var(--verde-medio); }
+    .c-verde-claro { background: var(--verde-claro); }
+
+    .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 32px; }
+    .grade-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 32px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .cor ul.lista { display: grid; gap: 14px; }
+    .cor ul.lista strong { display: block; font: 600 17px/1.3 var(--mont); color: var(--sobre-cor); }
+    .cor ul.lista span.ano { font: 600 13px/20px var(--mont); }
+
+    /* Link cards (projects) — sink when hovered */
+    a.cor { display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 0 0 var(--moldura); border-radius: var(--r-medio); }
+    a.cor:hover { translate: 0 10px; box-shadow: 0 2px 0 0 var(--moldura); }
+    a.cor h3 { margin: 0; word-break: break-word; }
+    a.cor .tag { align-self: flex-start; }
+    a.cor .seta { margin-top: auto; font: 700 17px/1 var(--mont); }
+
+    /* Footer */
+    .rodape { padding: 104px 0 72px; background: var(--papel-pessego); }
+    .rodape .painel { display: grid; gap: 28px; }
+    .marca { font: 400 23px/1 var(--dela); letter-spacing: -.01em; color: var(--tinta); }
+    .fio { height: 2px; background: var(--moldura); }
+    .destinos { display: flex; flex-wrap: wrap; gap: 12px; }
+    .destinos a {
+      font: 600 16px/26px var(--mont); color: var(--sobre-cor); padding: 8px 18px;
+      border: 2px solid var(--moldura); border-radius: var(--r-pill); box-shadow: 0 4px 0 0 var(--moldura);
+      background: var(--bege); transition: translate .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .destinos a.interno { background: var(--lilas); }
+    .destinos a:hover { translate: 0 1px; box-shadow: 0 3px 0 0 var(--moldura); }
+    .destinos a:active { translate: 0 4px; box-shadow: 0 0 0 0 var(--moldura); }
+    .rodape .nota { font: 400 clamp(12.5px, .95vw, 16px)/1.35 var(--ques); color: var(--apoio); }
+
+    /* Entrance */
+    @keyframes sobe { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+    .view-human .hero-h .olho, .view-human .hero-h h1, .view-human .hero-h .lead,
+    .view-human .hero-h .acoes, .view-human .retrato { animation: sobe .8s var(--ease) both; }
+    .view-human .hero-h h1 { animation-delay: .1s; }
+    .view-human .hero-h .lead { animation-delay: .25s; }
+    .view-human .hero-h .acoes { animation-delay: .35s; }
+    .view-human .retrato { animation-delay: .15s; }
+    @media (prefers-reduced-motion: reduce) {
+      .view-human .hero-h *, .view-human .retrato { animation: none !important; }
+    }
+
+    /* Top bar in human view: paper gradient, no border, tabs in a framed rail */
+    body.view-human .bar {
+      background: linear-gradient(var(--h-papel, #FCFBF8) 60%, transparent);
+      backdrop-filter: none; border-bottom: 0;
+    }
+    body.view-human .bar-inner { max-width: 1176px; padding: 20px 28px; min-height: 92px; }
+    body.view-human .wordmark {
+      display: block; font: 400 23px/1 "Dela Gothic One", "Montserrat", sans-serif; letter-spacing: -.01em;
+      color: var(--h-tinta, #101011);
+    }
+    body.view-human .tabs {
+      font: 600 16px/24px "Montserrat", sans-serif; gap: 4px; padding: 4px;
+      background: var(--h-cartao, #FCFBF8); border: 2px solid var(--h-moldura, #101011); border-radius: 999px;
+    }
+    body.view-human .tabs button[role="tab"] {
+      font: inherit; color: var(--h-tinta, #101011); padding: 6px 16px; border-radius: 999px; border: 2px solid transparent;
+    }
+    body.view-human .tabs button[aria-selected="true"] { background: #BAB7FC; color: #101011; border-color: #101011; }
+    body.view-human .theme {
+      width: 42px; height: 42px; border-radius: 50%; padding: 0; margin-left: 8px; align-self: center;
+      background: #FCFBF8; color: #101011; border: 2px solid var(--h-moldura, #101011);
+      box-shadow: 0 4px 0 0 var(--h-moldura, #101011); font: 700 17px/1 "Montserrat", sans-serif;
+      transition: translate .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s cubic-bezier(.22, 1, .36, 1);
+    }
+    body.view-human .theme:hover { translate: 0 1px; box-shadow: 0 3px 0 0 var(--h-moldura, #101011); }
+    body.view-human .theme:active { translate: 0 4px; box-shadow: none; }
+    /* bar tokens mirror the human tokens (the bar lives outside .human) */
+    body.view-human { --h-papel: #FCFBF8; --h-cartao: #FCFBF8; --h-moldura: #101011; --h-tinta: #101011; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) body.view-human { --h-papel: #101011; --h-cartao: #1E1E21; --h-moldura: #FCFBF8; --h-tinta: #FCFBF8; }
+    }
+    :root[data-theme="dark"] body.view-human { --h-papel: #101011; --h-cartao: #1E1E21; --h-moldura: #FCFBF8; --h-tinta: #FCFBF8; }
+
+    @media (max-width: 980px) {
+      .grade { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .retrato { max-width: 420px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 18px; }
+      .sec, .rodape { padding: 72px 0; }
+      .hero-h { padding: 40px 0 72px; }
+      .cabeca { margin-bottom: 44px; }
+      .grade, .grade-2 { grid-template-columns: 1fr; }
+      body.view-human .bar-inner { padding: 14px 18px; min-height: 80px; }
+      .raia summary { grid-template-columns: 1fr 42px; }
+      .raia .num { display: none; }
+      .raia .corpo-raia { padding-left: clamp(20px, 3vw, 36px); }
+    }
+    @media (max-width: 720px) {
+      body.view-human .wordmark { display: none; }
+      body.view-human .bar-inner { min-height: 0; padding: 10px 18px 14px; gap: 10px; }
+      body.view-human .tabs {
+        flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+        font-size: 14px; margin-left: 0;
+      }
+      body.view-human .tabs::-webkit-scrollbar { display: none; }
+      body.view-human .tabs button[role="tab"] { padding: 4px 12px; white-space: nowrap; flex-shrink: 0; }
+      body.view-human .copy { margin-left: auto; }
+      body.view-human .theme { margin-left: 0; }
+    }
+    @media (max-width: 560px) { .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; } .tabs button { white-space: nowrap; } }
+
+    @media print {
+      .bar, footer, .frontmatter { display: none; }
+      body { background: #fff; }
+      main { padding: 0; }
+      .doc { border: 0; padding: 0; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="bar" aria-label="Views">
+    <div class="bar-inner">
+      <span class="wordmark" aria-hidden="true">dallatorre.dev</span>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-view="ai" data-hash="">CV for AI</button>
+        <button role="tab" aria-selected="false" data-view="human" data-hash="human">Human view</button>
+        <button role="tab" aria-selected="false" data-view="raw" data-hash="md" data-src="cv.md">Raw .md</button>
+        <button role="tab" aria-selected="false" data-view="raw" data-hash="agent-card" data-src=".well-known/agent-card.json">agent-card.json</button>
+      </div>
+      <button class="copy" id="copy-md" type="button" aria-live="polite">Copy markdown</button>
+      <button class="theme" id="theme" type="button" aria-label="Toggle light or dark theme">◐</button>
+    </div>
+  </nav>
+
+  <!-- ============================ HUMAN VIEW ============================ -->
+  <div class="human" id="human-view" hidden>
+    <section class="hero-h sec--papel">
+      <div class="wrap">
+        <div class="painel hero-card">
+          <div>
+            <span class="olho">Full Stack Developer · Southampton, UK</span>
+            <h1>Eduardo<br><span class="pilula">Dalla Torre</span></h1>
+            <p class="lead">Full stack developer from Brazil, building for the web from the UK. Laravel, React and AWS, with a background in payments and hospitality software. Now focused on AI-assisted and agentic development.</p>
+            <div class="acoes">
+              <a class="btn" href="#experiencia">See my experience</a>
+              <a class="btn-ghost" href="https://www.linkedin.com/in/edudallatorre" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+            </div>
+          </div>
+          <figure class="retrato" style="margin:0">
+            <div class="cmd">du@github: ~$ ./portrait.sh</div>
+            <img src="img/eduardo-illustration.jpg" alt="Illustrated portrait of Eduardo in a red cap, thinking beside a microphone" width="900" height="900">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--papel-2" id="experiencia">
+      <div class="wrap">
+        <header class="cabeca">
+          <span class="olho">Experience</span>
+          <h2>Ten years from service desk to full stack</h2>
+          <p class="lead">From IT support in Brazil to payments and hospitality platforms in the UK.</p>
+        </header>
+
+        <div class="painel raias">
+          <details class="raia raia--destaque" open>
+            <summary>
+              <span class="num">01</span>
+              <div>
+                <h3>Full Stack Developer · Invyte Partners Ltd</h3>
+                <p class="onde">Brighton, England, UK <span class="tag quando">Sep 2025 – Present</span></p>
+              </div>
+              <span class="ico" aria-hidden="true">+</span>
+            </summary>
+            <div class="corpo-raia">
+              <ul>
+                <li>Full stack work across Laravel, React and AWS.</li>
+                <li>AI-assisted and agentic development workflows, and AI integrations.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="raia">
+            <summary>
+              <span class="num">02</span>
+              <div>
+                <h3>Web Freelancer · dallatorre.dev</h3>
+                <p class="onde">Remote, worldwide <span class="tag quando">Dec 2022 – Nov 2026</span></p>
+              </div>
+              <span class="ico" aria-hidden="true">+</span>
+            </summary>
+            <div class="corpo-raia">
+              <ul>
+                <li>Built dynamic websites and web apps for clients across many platforms.</li>
+                <li>Ran clear client meetings and regular updates to keep stakeholders informed.</li>
+                <li>Focused on listening to customers to understand what they really need.</li>
+              </ul>
+              <div class="stack"><span class="tag">PHP</span><span class="tag">JavaScript</span><span class="tag">HTML &amp; CSS</span><span class="tag">Bootstrap</span><span class="tag">Ajax</span><span class="tag">jQuery</span><span class="tag">MVC</span><span class="tag">WordPress</span><span class="tag">PrestaShop</span><span class="tag">Figma</span></div>
+            </div>
+          </details>
+
+          <details class="raia">
+            <summary>
+              <span class="num">03</span>
+              <div>
+                <h3>PHP Developer · Giftpro</h3>
+                <p class="onde">Lymington, England, UK <span class="tag quando">Oct 2022 – Dec 2024</span></p>
+              </div>
+              <span class="ico" aria-hidden="true">+</span>
+            </summary>
+            <div class="corpo-raia">
+              <ul>
+                <li>Developed features for a hospitality platform: delivery methods, invoicing and the ClearAccept payment integration.</li>
+                <li>Used AWS to improve scalability, security and performance.</li>
+              </ul>
+              <div class="stack"><span class="tag">PHP (OOP)</span><span class="tag">Symfony</span><span class="tag">REST APIs</span><span class="tag">MVC</span><span class="tag">JavaScript</span><span class="tag">Ajax</span><span class="tag">DataTables</span><span class="tag">MariaDB</span><span class="tag">Git/GitHub</span><span class="tag">DigitalOcean</span><span class="tag">Cloudflare</span><span class="tag">AWS</span></div>
+            </div>
+          </details>
+
+          <details class="raia">
+            <summary>
+              <span class="num">04</span>
+              <div>
+                <h3>Associate Software Engineer · Cardstream</h3>
+                <p class="onde">Taunton, England, UK <span class="tag quando">Apr 2021 – Oct 2022</span></p>
+              </div>
+              <span class="ico" aria-hidden="true">+</span>
+            </summary>
+            <div class="corpo-raia">
+              <ul>
+                <li>Payment gateway work: REST and SOAP API integrations.</li>
+                <li>3-D Secure versions 1, 2.1 and 2.2 for secure payment processing.</li>
+                <li>Maintenance and unit testing across the development lifecycle, with Docker-based workflows.</li>
+              </ul>
+              <div class="stack"><span class="tag">PHP (OOP)</span><span class="tag">JavaScript</span><span class="tag">Regex</span><span class="tag">Ajax</span><span class="tag">MVC</span><span class="tag">HTML &amp; CSS</span><span class="tag">Docker</span></div>
+            </div>
+          </details>
+
+          <details class="raia">
+            <summary>
+              <span class="num">05</span>
+              <div>
+                <h3>UniFil · Centro Universitário Filadélfia</h3>
+                <p class="onde">Londrina, Paraná, Brazil <span class="tag quando">Mar 2018 – Jan 2020</span></p>
+              </div>
+              <span class="ico" aria-hidden="true">+</span>
+            </summary>
+            <div class="corpo-raia">
+              <p class="sub-papel">Associate Developer · Jun 2019 – Jan 2020</p>
+              <ul>
+                <li>Moved from administration into software development at the university.</li>
+              </ul>
+              <div class="stack"><span class="tag">Visual Basic</span><span class="tag">PL/SQL</span><span class="tag">Oracle</span><span class="tag">Java</span><span class="tag">JavaScript</span></div>
+              <p class="sub-papel">Administrative Assistant · Mar 2018 – Jul 2019</p>
+              <ul>
+                <li>Handled student financial matters, enrolment, protocol management and FIES eligibility checks.</li>
+                <li>Negotiated fair solutions for students within the institution's policies.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="raia">
+            <summary>
+              <span class="num">06</span>
+              <div>
+                <h3>Service Desk Expert · Atos IT Services</h3>
+                <p class="onde">Londrina, Paraná, Brazil <span class="tag quando">Feb 2016 – Jan 2018</span></p>
+              </div>
+              <span class="ico" aria-hidden="true">+</span>
+            </summary>
+            <div class="corpo-raia">
+              <ul>
+                <li>Diagnosed and fixed hardware and software issues for end users.</li>
+                <li>Incident management: triage, prioritisation and escalation to keep service levels high.</li>
+                <li>Customer support with clear instructions and hands-on help.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--pessego" id="skills-h">
+      <div class="wrap">
+        <header class="cabeca">
+          <span class="olho">Skills</span>
+          <h2>The stack I ship with</h2>
+          <p class="lead">Backend-first, comfortable across the whole web stack, and now building with AI agents.</p>
+        </header>
+        <div class="painel">
+          <div class="grade">
+            <div class="cor c-verde"><h3>AI</h3><div class="tags"><span class="tag">AI-assisted development</span><span class="tag">Agentic development</span><span class="tag">AI integrations</span></div></div>
+            <div class="cor c-lilas"><h3>Backend</h3><div class="tags"><span class="tag">PHP (OOP)</span><span class="tag">Laravel</span><span class="tag">Symfony</span><span class="tag">REST &amp; SOAP</span><span class="tag">MVC</span><span class="tag">Java</span></div></div>
+            <div class="cor c-pessego"><h3>Frontend</h3><div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">Ajax</span><span class="tag">HTML &amp; CSS</span><span class="tag">Tailwind</span><span class="tag">Bootstrap</span><span class="tag">DataTables</span></div></div>
+            <div class="cor c-verde-medio"><h3>Data</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MariaDB</span><span class="tag">MySQL</span><span class="tag">Oracle</span><span class="tag">PL/SQL</span></div></div>
+            <div class="cor c-roxo"><h3>Cloud &amp; DevOps</h3><div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">DigitalOcean</span><span class="tag">Cloudflare</span><span class="tag">Git &amp; GitHub</span><span class="tag">GitLab</span></div></div>
+            <div class="cor c-laranja"><h3>Payments</h3><div class="tags"><span class="tag">Stripe</span><span class="tag">ClearAccept</span></div></div>
+            <div class="cor c-verde-claro"><h3>CMS &amp; e-commerce</h3><div class="tags"><span class="tag">WordPress</span><span class="tag">PrestaShop</span></div></div>
+            <div class="cor c-lilas"><h3>Design</h3><div class="tags"><span class="tag">Figma</span><span class="tag">UI Design</span></div></div>
+            <div class="cor c-pessego"><h3>Support</h3><div class="tags"><span class="tag">Unit testing</span><span class="tag">Technical support</span><span class="tag">Incident management</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--lilas" id="formacao">
+      <div class="wrap">
+        <header class="cabeca">
+          <span class="olho">Education</span>
+          <h2>From business school to code</h2>
+          <p class="lead">A business degree first, then systems development, then English in the UK.</p>
+        </header>
+        <div class="painel">
+          <div class="grade-2">
+            <div class="cor c-verde-medio">
+              <h3>Education</h3>
+              <ul class="lista">
+                <li><strong>BTech, Analysis and Systems Development</strong>Instituto Federal do Paraná (IFPR), Curitiba · <span class="ano">2018 – 2020</span></li>
+                <li><strong>English Language</strong>City College Southampton · <span class="ano">2020 – 2021</span></li>
+                <li><strong>Bachelor's, Business Administration and Management</strong>Universidade Positivo · <span class="ano">2010 – 2014</span></li>
+              </ul>
+            </div>
+            <div class="cor c-pessego">
+              <h3>Certifications</h3>
+              <ul class="lista">
+                <li><strong>Laravel Course</strong></li>
+                <li><strong>Create a REST API using basic PHP with Token Authentication</strong></li>
+                <li><strong>UK Driving Licence</strong></li>
+              </ul>
+            </div>
+            <div class="cor c-laranja">
+              <h3>Honours &amp; awards</h3>
+              <ul class="lista">
+                <li><strong>Lixo Amigo / Trash Friend</strong>Londrina · <span class="ano">2018</span></li>
+                <li><strong>Hackathon Health Tech</strong><span class="ano">2018</span></li>
+              </ul>
+            </div>
+            <div class="cor c-lilas">
+              <h3>Languages</h3>
+              <ul class="lista">
+                <li><strong>Portuguese</strong>Native</li>
+                <li><strong>English</strong>Full professional</li>
+              </ul>
+              <p style="margin-top:18px">Off the keyboard: dancing, movies and cycling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--papel" id="projetos">
+      <div class="wrap">
+        <header class="cabeca">
+          <span class="olho">Projects</span>
+          <h2>Things I built to learn</h2>
+          <p class="lead">Public repositories on GitHub, from the first Laravel app to hackathon builds.</p>
+        </header>
+        <div class="grade">
+          <a class="cor c-verde" href="https://github.com/edudallatorre/italianPizza" target="_blank" rel="noopener"><span class="tag">Laravel</span><h3>italianPizza</h3><p>First project built with Laravel.</p><span class="seta">Open repo ↗</span></a>
+          <a class="cor c-lilas" href="https://github.com/edudallatorre/carbon_intensity" target="_blank" rel="noopener"><span class="tag">Symfony</span><h3>carbon_intensity</h3><p>Consumes the UK Carbon Intensity API.</p><span class="seta">Open repo ↗</span></a>
+          <a class="cor c-pessego" href="https://github.com/edudallatorre/api_v1" target="_blank" rel="noopener"><span class="tag">PHP</span><h3>api_v1</h3><p>PHP API for task management.</p><span class="seta">Open repo ↗</span></a>
+          <a class="cor c-verde-medio" href="https://github.com/edudallatorre/todolist" target="_blank" rel="noopener"><span class="tag">Spring Boot</span><h3>todolist</h3><p>Task list in Java with Spring Boot.</p><span class="seta">Open repo ↗</span></a>
+          <a class="cor c-roxo" href="https://github.com/edudallatorre/WDEV-Ecommerce" target="_blank" rel="noopener"><span class="tag">Angular</span><h3>WDEV-Ecommerce</h3><p>E-commerce built to learn Angular.</p><span class="seta">Open repo ↗</span></a>
+          <a class="cor c-laranja" href="https://github.com/edudallatorre/token-saver" target="_blank" rel="noopener"><span class="tag">Hackathon</span><h3>token-saver</h3><p>Built during a hackathon.</p><span class="seta">Open repo ↗</span></a>
+          <a class="cor c-verde-claro" href="https://github.com/edudallatorre/hangman-game" target="_blank" rel="noopener"><span class="tag">JavaScript</span><h3>hangman-game</h3><p>The classic word game.</p><span class="seta">Open repo ↗</span></a>
+          <a class="cor c-pessego" href="https://github.com/edudallatorre/WDEV-calculadora" target="_blank" rel="noopener"><span class="tag">JavaScript</span><h3>WDEV-calculadora</h3><p>Calculator to learn the DOM.</p><span class="seta">Open repo ↗</span></a>
+          <a class="cor c-lilas" href="https://github.com/edudallatorre/cadastro_aluno" target="_blank" rel="noopener"><span class="tag">JavaScript</span><h3>cadastro_aluno</h3><p>Student registration page.</p><span class="seta">Open repo ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <div class="wrap">
+        <div class="painel">
+          <span class="marca">dallatorre.dev</span>
+          <div class="fio"></div>
+          <nav class="destinos" aria-label="Links">
+            <a class="interno" href="#">CV for AI</a>
+            <a class="interno" href="cv.md">cv.md</a>
+            <a class="interno" href=".well-known/agent-card.json">agent-card.json</a>
+            <a class="interno" href="llms.txt">llms.txt</a>
+            <a href="mailto:edudallatorre@gmail.com">edudallatorre@gmail.com</a>
+            <a href="https://www.linkedin.com/in/edudallatorre" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/edudallatorre" target="_blank" rel="noopener">GitHub ↗</a>
+          </nav>
+          <p class="nota">© 2026 Eduardo Dalla Torre. This page is also published for AI agents through an A2A Agent Card, a Markdown CV and llms.txt.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <main>
+    <article class="doc" id="preview">
+<pre class="frontmatter" aria-hidden="true">---
+<span class="k">name:</span> <span class="v">Eduardo Dalla Torre</span>
+<span class="k">role:</span> <span class="v">Full Stack Developer</span>
+<span class="k">location:</span> <span class="v">Southampton, UK</span>
+<span class="k">a2a:</span> <span class="v">/.well-known/agent-card.json</span>
+<span class="k">updated:</span> <span class="v">2026-12-04</span>
+---</pre>
+
+      <header class="hero">
+        <img src="img/eduardo-illustration.jpg" alt="Illustrated portrait of Eduardo Dalla Torre" width="96" height="96">
+        <div>
+          <h1><span class="md">#</span>Eduardo Dalla Torre</h1>
+          <p class="headline"><strong>Full Stack Developer</strong> · AI-Assisted &amp; Agentic Development · Laravel, React, AWS · AI Integrations</p>
+          <p class="meta">Southampton, England, UK · Portuguese &amp; English</p>
+        </div>
+      </header>
+      <nav class="links" aria-label="Contact">
+        <a href="mailto:edudallatorre@gmail.com">edudallatorre@gmail.com</a>
+        <a href="https://www.linkedin.com/in/edudallatorre" target="_blank" rel="noopener">linkedin</a>
+        <a href="https://github.com/edudallatorre" target="_blank" rel="noopener">github</a>
+      </nav>
+
+      <hr>
+
+      <section id="summary">
+        <h2><span class="md">##</span>Summary</h2>
+        <div class="callout">
+          <p>Full stack developer with 5+ years building web platforms in the UK, specialising in PHP (Laravel, Symfony), React and AWS, with a background in payments (3DS, payment gateways) and hospitality software. Now focused on <strong>AI-assisted and agentic development</strong> and AI integrations.</p>
+        </div>
+        <p>After graduating in Business Administration, I moved into software: I studied Systems Analysis and Development and took part in hackathons and bootcamps to meet people and practise coding. I enjoy learning new technologies and sharing knowledge. I work mostly on the web and have started building mobile apps.</p>
+        <p>When I'm not programming, I enjoy dancing, watching movies and cycling.</p>
+      </section>
+
+      <hr>
+
+      <section id="experience">
+        <h2><span class="md">##</span>Experience</h2>
+
+        <h3><span class="md">###</span>Full Stack Developer <span class="org">— Invyte Partners Ltd</span></h3>
+        <p class="when-line"><span class="when">Sep 2025 – Present</span> · Brighton, England, UK</p>
+        <ul>
+          <li>Full stack work across Laravel, React and AWS</li>
+          <li>AI-assisted and agentic development workflows; AI integrations</li>
+        </ul>
+
+        <h3><span class="md">###</span>Web Freelancer <span class="org">— dallatorre.dev</span></h3>
+        <p class="when-line"><span class="when">Dec 2022 – Nov 2026</span> · Remote, worldwide</p>
+        <ul>
+          <li>Built dynamic websites and web apps for clients across many platforms</li>
+          <li>Stack: PHP, JavaScript, HTML, CSS, Bootstrap, Ajax, jQuery, MVC, WordPress, PrestaShop, Figma</li>
+          <li>Ran clear client meetings and regular updates to keep stakeholders informed</li>
+          <li>Focused on listening to customers to understand what they really need</li>
+        </ul>
+
+        <h3><span class="md">###</span>PHP Developer <span class="org">— Giftpro</span></h3>
+        <p class="when-line"><span class="when">Oct 2022 – Dec 2024</span> · Lymington, England, UK</p>
+        <ul>
+          <li>Developed features for a hospitality platform: delivery methods, invoicing and the <strong>ClearAccept</strong> payment integration</li>
+          <li>Used AWS to improve scalability, security and performance</li>
+          <li>Stack: PHP (OOP), Symfony, REST APIs, MVC, JavaScript, Ajax, DataTables, MariaDB, Git/GitHub, DigitalOcean, Cloudflare, AWS</li>
+        </ul>
+
+        <h3><span class="md">###</span>Associate Software Engineer <span class="org">— Cardstream</span></h3>
+        <p class="when-line"><span class="when">Apr 2021 – Oct 2022</span> · Taunton, England, UK</p>
+        <ul>
+          <li>Payment gateway work: REST and SOAP API integrations</li>
+          <li><strong>3-D Secure</strong> versions 1, 2.1 and 2.2 for secure payment processing</li>
+          <li>Maintenance and unit testing across the development lifecycle; Docker-based workflows</li>
+          <li>Stack: PHP (OOP), JavaScript, Regex, Ajax, MVC, HTML, CSS</li>
+        </ul>
+
+        <h3><span class="md">###</span>UniFil <span class="org">— Centro Universitário Filadélfia</span></h3>
+        <p class="when-line"><span class="when">Mar 2018 – Jan 2020</span> · Londrina, Paraná, Brazil</p>
+        <p class="sub">Associate Developer <span class="when">Jun 2019 – Jan 2020</span></p>
+        <ul>
+          <li>Moved from administration into software development at the university</li>
+          <li>Stack: Visual Basic, PL/SQL, Oracle, Java, JavaScript</li>
+        </ul>
+        <p class="sub">Administrative Assistant <span class="when">Mar 2018 – Jul 2019</span></p>
+        <ul>
+          <li>Handled student financial matters, enrolment, protocol management and FIES eligibility checks</li>
+          <li>Negotiated fair solutions for students within the institution's policies</li>
+        </ul>
+
+        <h3><span class="md">###</span>Service Desk Expert <span class="org">— Atos IT Services</span></h3>
+        <p class="when-line"><span class="when">Feb 2016 – Jan 2018</span> · Londrina, Paraná, Brazil</p>
+        <ul>
+          <li>Diagnosed and fixed hardware and software issues for end users</li>
+          <li>Incident management: triage, prioritisation and escalation to keep service levels high</li>
+          <li>Customer support with clear instructions and hands-on help</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <section id="skills">
+        <h2><span class="md">##</span>Skills</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>Tools</th></tr></thead>
+            <tbody>
+              <tr><td>AI</td><td>AI-assisted &amp; agentic development, AI integrations</td></tr>
+              <tr><td>Backend</td><td>PHP (OOP), Laravel, Symfony, REST &amp; SOAP APIs, MVC, Java</td></tr>
+              <tr><td>Frontend</td><td>React, Next.js, JavaScript, jQuery, Ajax, HTML, CSS, Tailwind, Bootstrap, DataTables</td></tr>
+              <tr><td>Data</td><td>PostgreSQL, MariaDB, MySQL, Oracle, PL/SQL</td></tr>
+              <tr><td>Cloud &amp; DevOps</td><td>AWS, Docker, DigitalOcean, Cloudflare, Git, GitHub, GitLab</td></tr>
+              <tr><td>Payments</td><td>Stripe, ClearAccept</td></tr>
+              <tr><td>CMS &amp; e-commerce</td><td>WordPress, PrestaShop</td></tr>
+              <tr><td>Design</td><td>Figma, UI Design</td></tr>
+              <tr><td>Other</td><td>Unit testing, technical support, incident management</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr>
+
+      <section id="education">
+        <h2><span class="md">##</span>Education</h2>
+        <ul>
+          <li><strong>BTech, Analysis and Systems Development</strong> — Instituto Federal do Paraná (IFPR), Curitiba · <code>2018 – 2020</code></li>
+          <li><strong>English Language</strong> — City College Southampton · <code>2020 – 2021</code></li>
+          <li><strong>Bachelor's degree, Business Administration and Management</strong> — Universidade Positivo · <code>2010 – 2014</code></li>
+        </ul>
+      </section>
+
+      <div class="two-col">
+        <section id="certifications">
+          <h2><span class="md">##</span>Certifications</h2>
+          <ul>
+            <li>Laravel Course</li>
+            <li>Create a REST API using basic PHP with Token Authentication</li>
+            <li>UK Driving Licence</li>
+          </ul>
+        </section>
+        <section id="awards">
+          <h2><span class="md">##</span>Honours &amp; Awards</h2>
+          <ul>
+            <li><strong>Lixo Amigo / Trash Friend</strong> — Londrina, 2018</li>
+            <li><strong>Hackathon Health Tech</strong> — 2018</li>
+          </ul>
+          <h2><span class="md">##</span>Languages</h2>
+          <ul>
+            <li>Portuguese — native</li>
+            <li>English — full professional</li>
+          </ul>
+        </section>
+      </div>
+
+      <hr>
+
+      <section id="projects">
+        <h2><span class="md">##</span>Selected projects</h2>
+        <ul>
+          <li><a href="https://github.com/edudallatorre/italianPizza" target="_blank" rel="noopener">italianPizza</a> — first project built with Laravel</li>
+          <li><a href="https://github.com/edudallatorre/carbon_intensity" target="_blank" rel="noopener">carbon_intensity</a> — consumes the UK Carbon Intensity API with Symfony</li>
+          <li><a href="https://github.com/edudallatorre/api_v1" target="_blank" rel="noopener">api_v1</a> — PHP API for task management</li>
+          <li><a href="https://github.com/edudallatorre/todolist" target="_blank" rel="noopener">todolist</a> — task list in Java with Spring Boot</li>
+          <li><a href="https://github.com/edudallatorre/WDEV-Ecommerce" target="_blank" rel="noopener">WDEV-Ecommerce</a> — e-commerce built to learn Angular (TypeScript)</li>
+          <li><a href="https://github.com/edudallatorre/token-saver" target="_blank" rel="noopener">token-saver</a> — hackathon project</li>
+          <li><a href="https://github.com/edudallatorre/hangman-game" target="_blank" rel="noopener">hangman-game</a> — classic word game in JavaScript</li>
+          <li><a href="https://github.com/edudallatorre/WDEV-calculadora" target="_blank" rel="noopener">WDEV-calculadora</a> — calculator to learn the DOM and JavaScript</li>
+          <li><a href="https://github.com/edudallatorre/cadastro_aluno" target="_blank" rel="noopener">cadastro_aluno</a> — student registration page</li>
+          <li><a href="https://github.com/edudallatorre/turmaEspecial" target="_blank" rel="noopener">turmaEspecial</a> — calculation automation in C++ (2018)</li>
+        </ul>
+      </section>
+
+    </article>
+
+    <article class="doc" id="raw" hidden>
+      <pre class="raw" id="raw-content">Loading…</pre>
+    </article>
+
+    <footer>© 2026 Eduardo Dalla Torre · written in Markdown, readable by humans and agents</footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try { var t = localStorage.getItem('theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
+      document.getElementById('theme').addEventListener('click', function () {
+        var dark = root.getAttribute('data-theme') === 'dark' ||
+          (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = dark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+      var main = document.querySelector('main');
+      var human = document.getElementById('human-view');
+      var preview = document.getElementById('preview');
+      var raw = document.getElementById('raw');
+      var rawContent = document.getElementById('raw-content');
+      var cache = {};
+
+      function load(src) {
+        if (cache[src]) return Promise.resolve(cache[src]);
+        return fetch(src).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        }).then(function (text) { cache[src] = text; return text; });
+      }
+
+      function show(tab) {
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+        var view = tab.getAttribute('data-view');
+        var isHuman = view === 'human';
+        document.body.classList.toggle('view-human', isHuman);
+        human.hidden = !isHuman;
+        main.hidden = isHuman;
+        preview.hidden = view !== 'ai';
+        raw.hidden = view !== 'raw';
+        if (view === 'raw') {
+          var src = tab.getAttribute('data-src');
+          rawContent.textContent = 'Loading…';
+          load(src).then(function (text) { rawContent.textContent = text; })
+            .catch(function () { rawContent.textContent = 'Could not load ' + src + ' here. Open it directly: /' + src; });
+        }
+      }
+
+      // Hash routing: "" = CV for AI, #md, #agent-card, #human (anchors inside the human view open it too)
+      function route() {
+        var h = location.hash.replace('#', '');
+        var tab = tabs.filter(function (t) { return t.getAttribute('data-hash') === h; })[0];
+        if (!tab && h && document.getElementById(h) && human.contains(document.getElementById(h))) {
+          tab = tabs.filter(function (t) { return t.getAttribute('data-view') === 'human'; })[0];
+        }
+        if (!tab && h) return; // some other anchor: leave the view alone
+        show(tab || tabs[0]);
+        if (tab || !h) window.scrollTo(0, 0);
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var h = tab.getAttribute('data-hash');
+          history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+          show(tab);
+          window.scrollTo(0, 0);
+        });
+      });
+      window.addEventListener('hashchange', route);
+      route();
+
+      // Copy the Markdown CV to the clipboard
+      var copyBtn = document.getElementById('copy-md');
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          ok ? resolve() : reject();
+        });
+      }
+      var resetTimer;
+      copyBtn.addEventListener('click', function () {
+        load('cv.md').then(copyText).then(function () {
+          copyBtn.textContent = 'Copied ✓';
+        }).catch(function () {
+          copyBtn.textContent = 'Copy failed';
+        }).then(function () {
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () { copyBtn.textContent = 'Copy markdown'; }, 2000);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
