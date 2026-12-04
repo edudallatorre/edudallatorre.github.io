@@ -14,7 +14,6 @@
 
   <!-- Machine-readable entry points (A2A / LLM friendly) -->
   <link rel="alternate" type="text/markdown" href="/cv.md" title="CV (Markdown)">
-  <link rel="alternate" type="application/json" href="/.well-known/agent-card.json" title="A2A Agent Card">
   <link rel="help" type="text/plain" href="/llms.txt" title="llms.txt">
 
   <meta property="og:title" content="Eduardo Dalla Torre — Full Stack Developer">
@@ -114,6 +113,21 @@
     .copy:hover { border-color: var(--accent); }
     .copy { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0; }
     .copy-ico { flex-shrink: 0; }
+    /* Toast shown just below the top bar */
+    .toast {
+      position: fixed; left: 50%; top: 72px; z-index: 10;
+      transform: translate(-50%, -8px); opacity: 0; pointer-events: none;
+      font: 600 14px/20px var(--mono); color: var(--bg); background: var(--ink);
+      padding: 10px 18px; border-radius: 8px; white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    body.view-human .toast {
+      font: 600 15px/22px "Montserrat", sans-serif; color: #101011; background: #00C96B;
+      border: 2px solid var(--h-moldura, #101011); border-radius: 999px; box-shadow: 0 4px 0 0 var(--h-moldura, #101011);
+    }
+    @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
     body.view-human .copy {
       font: 600 16px/24px "Montserrat", sans-serif; color: #101011; background: #00C96B;
       border: 2px solid var(--h-moldura, #101011); border-radius: 999px; padding: 7px 18px;
@@ -497,9 +511,7 @@
       .tabs, body.view-human .tabs { flex: 0 1 auto; min-width: 0; margin-left: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
       .tabs::-webkit-scrollbar { display: none; }
       .copy-label { display: none; }
-      .copy.is-done .copy-label { display: inline; }
       .copy, body.view-human .copy { margin-left: auto; padding: 7px 10px; }
-      .copy.is-done, body.view-human .copy.is-done { padding: 5px 12px; }
       body.view-human .theme { width: 36px; height: 36px; flex-shrink: 0; }
     }
 
@@ -520,10 +532,12 @@
         <button role="tab" aria-selected="true" data-view="ai" data-hash="">CV for AI</button>
         <button role="tab" aria-selected="false" data-view="human" data-hash="human">Human view</button>
       </div>
-      <button class="copy" id="copy-md" type="button" aria-live="polite" aria-label="Copy markdown CV"><svg class="copy-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span class="copy-label">Copy<span class="copy-long"> markdown</span></span></button>
+      <button class="copy" id="copy-md" type="button" aria-label="Copy markdown CV"><svg class="copy-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span class="copy-label">Copy<span class="copy-long"> markdown</span></span></button>
       <button class="theme" id="theme" type="button" aria-label="Toggle light or dark theme">◐</button>
     </div>
   </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- ============================ HUMAN VIEW ============================ -->
   <div class="human" id="human-view" hidden>
@@ -751,18 +765,17 @@
     <footer class="rodape">
       <div class="wrap">
         <div class="painel">
-          <span class="marca">dallatorre.dev</span>
+          <span class="marca">edudallatorre.github.io</span>
           <div class="fio"></div>
           <nav class="destinos" aria-label="Links">
             <a class="interno" href="#">CV for AI</a>
             <a class="interno" href="cv.md">cv.md</a>
-            <a class="interno" href=".well-known/agent-card.json">agent-card.json</a>
             <a class="interno" href="llms.txt">llms.txt</a>
             <a href="mailto:edudallatorre@gmail.com">edudallatorre@gmail.com</a>
             <a href="https://www.linkedin.com/in/edudallatorre" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a href="https://github.com/edudallatorre" target="_blank" rel="noopener">GitHub ↗</a>
           </nav>
-          <p class="nota">© 2026 Eduardo Dalla Torre. This page is also published for AI agents through an A2A Agent Card, a Markdown CV and llms.txt.</p>
+          <p class="nota">© <span class="ano-atual">2026</span> Eduardo Dalla Torre. This page is also published for AI agents through a Markdown CV and llms.txt.</p>
         </div>
       </div>
     </footer>
@@ -942,7 +955,7 @@
       <pre class="raw" id="raw-content">Loading…</pre>
     </article>
 
-    <footer>© 2026 Eduardo Dalla Torre · written in Markdown, readable by humans and agents</footer>
+    <footer>© <span class="ano-atual">2026</span> Eduardo Dalla Torre · written in Markdown, readable by humans and agents</footer>
   </main>
 
   <script>
@@ -990,7 +1003,7 @@
         }
       }
 
-      // Hash routing: "" = CV for AI, #md, #agent-card, #human (anchors inside the human view open it too)
+      // Hash routing: "" = CV for AI, #human (anchors inside the human view open it too)
       function route() {
         var h = location.hash.replace('#', '');
         var tab = tabs.filter(function (t) { return t.getAttribute('data-hash') === h; })[0];
@@ -1027,7 +1040,18 @@
         });
       }
       var resetTimer;
-      var copyLabel = copyBtn.querySelector('.copy-label');
+      // Keep the copyright year current
+      document.querySelectorAll('.ano-atual').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+      var toast = document.getElementById('toast');
+      var bar = document.querySelector('.bar');
+      function showToast(msg) {
+        toast.style.top = (bar.getBoundingClientRect().bottom + 12) + 'px';
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () { toast.classList.remove('show'); }, 2500);
+      }
       // Build Markdown from what is on the page (the CV article), so the copy always matches it
       function pageMarkdown() {
         function inline(node) {
@@ -1080,16 +1104,9 @@
 
       copyBtn.addEventListener('click', function () {
         Promise.resolve().then(pageMarkdown).then(copyText).then(function () {
-          copyLabel.textContent = 'Markdown copied ✓';
+          showToast('Markdown copied to clipboard ✓');
         }).catch(function () {
-          copyLabel.textContent = "Couldn't copy";
-        }).then(function () {
-          copyBtn.classList.add('is-done');
-          clearTimeout(resetTimer);
-          resetTimer = setTimeout(function () {
-            copyBtn.classList.remove('is-done');
-            copyLabel.innerHTML = 'Copy<span class="copy-long"> markdown</span>';
-          }, 2000);
+          showToast("Sorry, couldn't copy the Markdown");
         });
       });
     })();
