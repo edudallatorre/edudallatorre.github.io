@@ -1,0 +1,21 @@
+# Eduardo Dalla Torre
+
+> Full Stack Developer | AI-Assisted & Agentic Development | Laravel, React, AWS | AI Integrations. Based in Southampton, England, UK. Portuguese (native), English (full professional).
+
+This site is a CV built to be read by people and by AI agents. The canonical, complete version is the Markdown file below. Everything on the home page is also there.
+
+## Core
+- [CV (Markdown)](https://edudallatorre.github.io/cv.md): full CV with YAML front matter, the canonical source
+- [A2A Agent Card](https://edudallatorre.github.io/.well-known/agent-card.json): Agent2Agent discovery card (static, no live task endpoint)
+- [Home page](https://edudallatorre.github.io/): human-readable CV with schema.org Person JSON-LD
+
+## Profiles
+- [LinkedIn](https://www.linkedin.com/in/edudallatorre)
+- [GitHub](https://github.com/edudallatorre)
+- [Portfolio](https://edudallatorre.vercel.app/)
+
+## Quick facts
+- Current: Full Stack Developer at Invyte Partners Ltd (Sep 2025 – present)
+- Previous: Web Freelancer at dallatorre.dev (2022–2026), PHP Developer at Giftpro (2022–2024), Associate Software Engineer at Cardstream (2021–2022)
+- Strengths: PHP (Laravel, Symfony), React, AWS, REST/SOAP APIs, payments (3-D Secure), AI-assisted & agentic development
+- Contact: edudallatorre@gmail.com

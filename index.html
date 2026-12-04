@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eduardo Dalla Torre — CV</title>
+  <meta name="description" content="Eduardo Dalla Torre — Full Stack Developer | AI-Assisted & Agentic Development | Laravel, React, AWS | AI Integrations. Southampton, UK.">
+  <meta name="author" content="Eduardo Dalla Torre">
+  <link rel="icon" href="img/icons/favicon-32x32.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Machine-readable entry points (A2A / LLM friendly) -->
+  <link rel="alternate" type="text/markdown" href="/cv.md" title="CV (Markdown)">
+  <link rel="alternate" type="application/json" href="/.well-known/agent-card.json" title="A2A Agent Card">
+  <link rel="help" type="text/plain" href="/llms.txt" title="llms.txt">
+
+  <meta property="og:title" content="Eduardo Dalla Torre — Full Stack Developer">
+  <meta property="og:description" content="AI-Assisted & Agentic Development · Laravel, React, AWS · AI Integrations">
+  <meta property="og:image" content="https://edudallatorre.github.io/img/profile.jpg">
+  <meta property="og:url" content="https://edudallatorre.github.io/">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Eduardo Dalla Torre",
+    "jobTitle": "Full Stack Developer",
+    "description": "Full Stack Developer | AI-Assisted & Agentic Development | Laravel, React, AWS | AI Integrations",
+    "email": "mailto:edudallatorre@gmail.com",
+    "image": "https://edudallatorre.github.io/img/profile.jpg",
+    "url": "https://edudallatorre.github.io/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Southampton", "addressCountry": "GB" },
+    "worksFor": { "@type": "Organization", "name": "Invyte Partners Ltd" },
+    "sameAs": [
+      "https://www.linkedin.com/in/edudallatorre",
+      "https://github.com/edudallatorre",
+      "https://edudallatorre.vercel.app/"
+    ],
+    "knowsLanguage": ["pt", "en"],
+    "knowsAbout": ["PHP", "Laravel", "Symfony", "React", "JavaScript", "AWS", "Docker", "PostgreSQL", "MariaDB", "REST APIs", "SOAP APIs", "3-D Secure", "Payment gateways", "Tailwind", "AI-assisted development", "Agentic development", "AI integrations"],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Instituto Federal do Paraná (IFPR)" },
+      { "@type": "CollegeOrUniversity", "name": "Universidade Positivo" },
+      { "@type": "EducationalOrganization", "name": "City College Southampton" }
+    ],
+    "award": ["Lixo Amigo / Trash Friend 2018 — Londrina", "Hackathon Health Tech 2018"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --paper: #ffffff;
+      --ink: #1d1f23;
+      --muted: #6b6f76;
+      --faint: #a2a6ad;
+      --rule: #e4e2dc;
+      --accent: #0f766e;
+      --accent-soft: #e3f2ef;
+      --code-bg: #f0eee8;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111315; --paper: #17191c; --ink: #e6e6e3; --muted: #9aa0a6; --faint: #5f656c;
+        --rule: #2a2d31; --accent: #5eead4; --accent-soft: #10302c; --code-bg: #222529;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111315; --paper: #17191c; --ink: #e6e6e3; --muted: #9aa0a6; --faint: #5f656c;
+      --rule: #2a2d31; --accent: #5eead4; --accent-soft: #10302c; --code-bg: #222529;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.65 var(--sans);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Editor-style top bar */
+    .bar {
+      position: sticky; top: 0; z-index: 5;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono); font-size: 13px;
+    }
+    .bar-inner {
+      max-width: 860px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .path { color: var(--muted); white-space: nowrap; }
+    .path b { color: var(--ink); font-weight: 500; }
+    .tabs { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+    .tabs button, .theme {
+      font: inherit; color: var(--muted); background: transparent;
+      border: 1px solid transparent; border-radius: 6px; padding: 4px 10px; cursor: pointer;
+    }
+    .tabs button[aria-selected="true"] { color: var(--ink); background: var(--paper); border-color: var(--rule); }
+    .tabs button:hover, .theme:hover { color: var(--ink); }
+
+    /* Document */
+    main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+    .doc {
+      background: var(--paper); border: 1px solid var(--rule); border-radius: 12px;
+      padding: clamp(24px, 5vw, 56px);
+    }
+    .frontmatter {
+      font-family: var(--mono); font-size: 12.5px; color: var(--faint);
+      margin: 0 0 28px; line-height: 1.6; overflow-x: auto; white-space: pre;
+    }
+    .frontmatter .k { color: var(--muted); }
+    .frontmatter .v { color: var(--accent); }
+
+    h1, h2, h3 { font-family: var(--mono); line-height: 1.25; letter-spacing: -0.01em; }
+    h1 .md, h2 .md, h3 .md { color: var(--faint); font-weight: 400; margin-right: .5ch; user-select: none; }
+    h1 { font-size: clamp(28px, 6vw, 40px); margin: 0 0 8px; font-weight: 700; }
+    h2 { font-size: 20px; margin: 44px 0 16px; font-weight: 700; }
+    h3 { font-size: 16px; margin: 28px 0 4px; font-weight: 500; }
+    h3 .org { color: var(--muted); font-weight: 400; }
+
+    .hero { display: flex; gap: 24px; align-items: center; }
+    .hero img {
+      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--rule); flex-shrink: 0;
+    }
+    .headline { font-size: 17px; margin: 0; }
+    .headline strong { font-weight: 600; }
+    .meta { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+    .links { margin: 16px 0 0; font-family: var(--mono); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .links a::before { content: "["; color: var(--faint); }
+    .links a::after { content: "]"; color: var(--faint); }
+
+    hr { border: 0; height: 1px; background: var(--rule); margin: 40px 0 0; position: relative; }
+    hr::after {
+      content: "---"; position: absolute; left: 0; top: -10px; padding-right: 8px;
+      font-family: var(--mono); font-size: 13px; color: var(--faint); background: var(--paper);
+    }
+
+    p { margin: 0 0 14px; }
+    ul { margin: 8px 0 0; padding-left: 0; list-style: none; }
+    li { position: relative; padding-left: 22px; margin: 4px 0; }
+    li::before { content: "-"; position: absolute; left: 4px; color: var(--faint); font-family: var(--mono); }
+
+    code, .when {
+      font-family: var(--mono); font-size: 13px; background: var(--code-bg);
+      padding: 2px 6px; border-radius: 4px;
+    }
+    .when-line { color: var(--muted); font-size: 14.5px; margin: 2px 0 6px; }
+    .sub { margin-top: 14px; font-weight: 600; }
+    .sub .when { font-weight: 400; margin-left: 6px; }
+
+    .callout {
+      border-left: 3px solid var(--accent); background: var(--accent-soft);
+      padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 0 0 14px;
+    }
+    .callout p:last-child { margin: 0; }
+
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    th { font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    td:first-child { font-weight: 600; white-space: nowrap; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+
+    .agents ul li code { word-break: break-all; }
+
+    pre.raw {
+      margin: 0; white-space: pre-wrap; word-break: break-word;
+      font: 13.5px/1.7 var(--mono); color: var(--ink);
+    }
+    [hidden] { display: none !important; }
+
+    footer { text-align: center; color: var(--faint); font: 12.5px var(--mono); margin-top: 28px; }
+
+    @media (max-width: 640px) {
+      .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .hero img { width: 80px; height: 80px; }
+      .two-col { grid-template-columns: 1fr; }
+      .tabs { margin-left: 0; }
+      td:first-child { white-space: normal; }
+    }
+    @media print {
+      .bar, footer, .frontmatter { display: none; }
+      body { background: #fff; }
+      main { padding: 0; }
+      .doc { border: 0; padding: 0; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="bar" aria-label="Views">
+    <div class="bar-inner">
+      <span class="path">edudallatorre.github.io / <b id="filename">cv.md</b></span>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-view="preview">Preview</button>
+        <button role="tab" aria-selected="false" data-view="raw" data-src="cv.md">Raw .md</button>
+        <button role="tab" aria-selected="false" data-view="raw" data-src=".well-known/agent-card.json">agent-card.json</button>
+        <button class="theme" id="theme" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <article class="doc" id="preview">
+<pre class="frontmatter" aria-hidden="true">---
+<span class="k">name:</span> <span class="v">Eduardo Dalla Torre</span>
+<span class="k">role:</span> <span class="v">Full Stack Developer</span>
+<span class="k">location:</span> <span class="v">Southampton, UK</span>
+<span class="k">a2a:</span> <span class="v">/.well-known/agent-card.json</span>
+<span class="k">updated:</span> <span class="v">2026-12-04</span>
+---</pre>
+
+      <header class="hero">
+        <img src="img/profile.jpg" alt="Eduardo Dalla Torre" width="96" height="96">
+        <div>
+          <h1><span class="md">#</span>Eduardo Dalla Torre</h1>
+          <p class="headline"><strong>Full Stack Developer</strong> · AI-Assisted &amp; Agentic Development · Laravel, React, AWS · AI Integrations</p>
+          <p class="meta">Southampton, England, UK · Portuguese &amp; English</p>
+        </div>
+      </header>
+      <nav class="links" aria-label="Contact">
+        <a href="mailto:edudallatorre@gmail.com">email</a>
+        <a href="https://www.linkedin.com/in/edudallatorre" target="_blank" rel="noopener">linkedin</a>
+        <a href="https://github.com/edudallatorre" target="_blank" rel="noopener">github</a>
+        <a href="https://edudallatorre.vercel.app/" target="_blank" rel="noopener">portfolio</a>
+      </nav>
+
+      <hr>
+
+      <section id="summary">
+        <h2><span class="md">##</span>Summary</h2>
+        <div class="callout">
+          <p>Full stack developer with 5+ years building web platforms in the UK, specialising in PHP (Laravel, Symfony), React and AWS, with a background in payments (3DS, payment gateways) and hospitality software. Now focused on <strong>AI-assisted and agentic development</strong> and AI integrations.</p>
+        </div>
+        <p>After graduating in Business Administration, I moved into software: I studied Systems Analysis and Development and took part in hackathons and bootcamps to meet people and practise coding. I enjoy learning new technologies and sharing knowledge. I work mostly on the web and have started building mobile apps.</p>
+        <p>When I'm not programming, I enjoy dancing, watching movies and cycling.</p>
+      </section>
+
+      <hr>
+
+      <section id="experience">
+        <h2><span class="md">##</span>Experience</h2>
+
+        <h3><span class="md">###</span>Full Stack Developer <span class="org">— Invyte Partners Ltd</span></h3>
+        <p class="when-line"><span class="when">Sep 2025 – Present</span> · Brighton, England, UK</p>
+        <ul>
+          <li>Full stack work across Laravel, React and AWS</li>
+          <li>AI-assisted and agentic development workflows; AI integrations</li>
+        </ul>
+
+        <h3><span class="md">###</span>Web Freelancer <span class="org">— dallatorre.dev</span></h3>
+        <p class="when-line"><span class="when">Dec 2022 – Nov 2026</span> · Remote, worldwide</p>
+        <ul>
+          <li>Built dynamic websites and web apps for clients across many platforms</li>
+          <li>Stack: PHP, JavaScript, HTML, CSS, Bootstrap, Ajax, jQuery, MVC, WordPress, PrestaShop, Figma</li>
+          <li>Ran clear client meetings and regular updates to keep stakeholders informed</li>
+          <li>Focused on listening to customers to understand what they really need</li>
+        </ul>
+
+        <h3><span class="md">###</span>PHP Developer <span class="org">— Giftpro</span></h3>
+        <p class="when-line"><span class="when">Oct 2022 – Dec 2024</span> · Lymington, England, UK</p>
+        <ul>
+          <li>Developed features for a hospitality platform: delivery methods, invoicing and the <strong>ClearAccept</strong> payment integration</li>
+          <li>Used AWS to improve scalability, security and performance</li>
+          <li>Stack: PHP (OOP), Symfony, REST APIs, MVC, JavaScript, Ajax, DataTables, MariaDB, Git/GitHub, DigitalOcean, Cloudflare, AWS</li>
+        </ul>
+
+        <h3><span class="md">###</span>Associate Software Engineer <span class="org">— Cardstream</span></h3>
+        <p class="when-line"><span class="when">Apr 2021 – Oct 2022</span> · Taunton, England, UK</p>
+        <ul>
+          <li>Payment gateway work: REST and SOAP API integrations</li>
+          <li><strong>3-D Secure</strong> versions 1, 2.1 and 2.2 for secure payment processing</li>
+          <li>Maintenance and unit testing across the development lifecycle; Docker-based workflows</li>
+          <li>Stack: PHP (OOP), JavaScript, Regex, Ajax, MVC, HTML, CSS</li>
+        </ul>
+
+        <h3><span class="md">###</span>UniFil <span class="org">— Centro Universitário Filadélfia</span></h3>
+        <p class="when-line"><span class="when">Mar 2018 – Jan 2020</span> · Londrina, Paraná, Brazil</p>
+        <p class="sub">Associate Developer <span class="when">Jun 2019 – Jan 2020</span></p>
+        <ul>
+          <li>Moved from administration into software development at the university</li>
+          <li>Stack: Visual Basic, PL/SQL, Oracle, Java, JavaScript</li>
+        </ul>
+        <p class="sub">Administrative Assistant <span class="when">Mar 2018 – Jul 2019</span></p>
+        <ul>
+          <li>Handled student financial matters, enrolment, protocol management and FIES eligibility checks</li>
+          <li>Negotiated fair solutions for students within the institution's policies</li>
+        </ul>
+
+        <h3><span class="md">###</span>Service Desk Expert <span class="org">— Atos IT Services</span></h3>
+        <p class="when-line"><span class="when">Feb 2016 – Jan 2018</span> · Londrina, Paraná, Brazil</p>
+        <ul>
+          <li>Diagnosed and fixed hardware and software issues for end users</li>
+          <li>Incident management: triage, prioritisation and escalation to keep service levels high</li>
+          <li>Customer support with clear instructions and hands-on help</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <section id="skills">
+        <h2><span class="md">##</span>Skills</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>Tools</th></tr></thead>
+            <tbody>
+              <tr><td>AI</td><td>AI-assisted &amp; agentic development, AI integrations</td></tr>
+              <tr><td>Backend</td><td>PHP (OOP), Laravel, Symfony, REST &amp; SOAP APIs, MVC, Java</td></tr>
+              <tr><td>Frontend</td><td>React, JavaScript, jQuery, Ajax, HTML, CSS, Tailwind, Bootstrap, DataTables</td></tr>
+              <tr><td>Data</td><td>PostgreSQL, MariaDB, MySQL, Oracle, PL/SQL</td></tr>
+              <tr><td>Cloud &amp; DevOps</td><td>AWS, Docker, DigitalOcean, Cloudflare, Git, GitHub</td></tr>
+              <tr><td>Payments</td><td>3-D Secure (1, 2.1, 2.2), payment gateways, ClearAccept</td></tr>
+              <tr><td>CMS &amp; e-commerce</td><td>WordPress, PrestaShop</td></tr>
+              <tr><td>Design</td><td>Figma</td></tr>
+              <tr><td>Other</td><td>Unit testing, technical support, incident management</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr>
+
+      <section id="education">
+        <h2><span class="md">##</span>Education</h2>
+        <ul>
+          <li><strong>BTech, Analysis and Systems Development</strong> — Instituto Federal do Paraná (IFPR), Curitiba · <code>2018 – 2020</code></li>
+          <li><strong>English Language</strong> — City College Southampton · <code>2020 – 2021</code></li>
+          <li><strong>Bachelor's degree, Business Administration and Management</strong> — Universidade Positivo · <code>2010 – 2014</code></li>
+        </ul>
+      </section>
+
+      <div class="two-col">
+        <section id="certifications">
+          <h2><span class="md">##</span>Certifications</h2>
+          <ul>
+            <li>Laravel Course</li>
+            <li>Create a REST API using basic PHP with Token Authentication</li>
+            <li>UK Driving Licence</li>
+          </ul>
+        </section>
+        <section id="awards">
+          <h2><span class="md">##</span>Honours &amp; Awards</h2>
+          <ul>
+            <li><strong>Lixo Amigo / Trash Friend</strong> — Londrina, 2018</li>
+            <li><strong>Hackathon Health Tech</strong> — 2018</li>
+          </ul>
+          <h2><span class="md">##</span>Languages</h2>
+          <ul>
+            <li>Portuguese — native</li>
+            <li>English — full professional</li>
+          </ul>
+        </section>
+      </div>
+
+      <hr>
+
+      <section id="projects">
+        <h2><span class="md">##</span>Selected projects</h2>
+        <ul>
+          <li><a href="https://github.com/edudallatorre/italianPizza" target="_blank" rel="noopener">italianPizza</a> — first project built with Laravel</li>
+          <li><a href="https://github.com/edudallatorre/carbon_intensity" target="_blank" rel="noopener">carbon_intensity</a> — consumes the UK Carbon Intensity API with Symfony</li>
+          <li><a href="https://github.com/edudallatorre/api_v1" target="_blank" rel="noopener">api_v1</a> — PHP API for task management</li>
+          <li><a href="https://github.com/edudallatorre/todolist" target="_blank" rel="noopener">todolist</a> — task list in Java with Spring Boot</li>
+          <li><a href="https://github.com/edudallatorre/WDEV-Ecommerce" target="_blank" rel="noopener">WDEV-Ecommerce</a> — e-commerce built to learn Angular (TypeScript)</li>
+          <li><a href="https://github.com/edudallatorre/token-saver" target="_blank" rel="noopener">token-saver</a> — hackathon project</li>
+          <li><a href="https://github.com/edudallatorre/hangman-game" target="_blank" rel="noopener">hangman-game</a> — classic word game in JavaScript</li>
+          <li><a href="https://github.com/edudallatorre/WDEV-calculadora" target="_blank" rel="noopener">WDEV-calculadora</a> — calculator to learn the DOM and JavaScript</li>
+          <li><a href="https://github.com/edudallatorre/cadastro_aluno" target="_blank" rel="noopener">cadastro_aluno</a> — student registration page</li>
+          <li><a href="https://github.com/edudallatorre/turmaEspecial" target="_blank" rel="noopener">turmaEspecial</a> — calculation automation in C++ (2018)</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <section id="agents" class="agents">
+        <h2><span class="md">##</span>For AI agents</h2>
+        <p>This CV is published for agents as well as people, following the <a href="https://a2a-protocol.org/" target="_blank" rel="noopener">Agent2Agent (A2A)</a> discovery convention:</p>
+        <ul>
+          <li>A2A Agent Card → <a href="/.well-known/agent-card.json"><code>/.well-known/agent-card.json</code></a></li>
+          <li>Full CV as Markdown → <a href="/cv.md"><code>/cv.md</code></a></li>
+          <li>LLM index → <a href="/llms.txt"><code>/llms.txt</code></a></li>
+          <li>schema.org <code>Person</code> JSON-LD embedded in this page</li>
+        </ul>
+      </section>
+    </article>
+
+    <article class="doc" id="raw" hidden>
+      <pre class="raw" id="raw-content">Loading…</pre>
+    </article>
+
+    <footer>© 2026 Eduardo Dalla Torre · written in Markdown, readable by humans and agents</footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try { var t = localStorage.getItem('theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
+      document.getElementById('theme').addEventListener('click', function () {
+        var dark = root.getAttribute('data-theme') === 'dark' ||
+          (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = dark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+
+      var tabs = document.querySelectorAll('.tabs [role="tab"]');
+      var preview = document.getElementById('preview');
+      var raw = document.getElementById('raw');
+      var rawContent = document.getElementById('raw-content');
+      var filename = document.getElementById('filename');
+      var cache = {};
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+          var src = tab.getAttribute('data-src');
+          if (!src) {
+            preview.hidden = false; raw.hidden = true; filename.textContent = 'cv.md';
+            return;
+          }
+          preview.hidden = true; raw.hidden = false;
+          filename.textContent = src.split('/').pop();
+          if (cache[src]) { rawContent.textContent = cache[src]; return; }
+          rawContent.textContent = 'Loading…';
+          fetch(src).then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            return r.text();
+          }).then(function (text) {
+            cache[src] = text; rawContent.textContent = text;
+          }).catch(function () {
+            rawContent.textContent = 'Could not load ' + src + ' here. Open it directly: /' + src;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
