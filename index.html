@@ -39,13 +39,13 @@
       "https://github.com/edudallatorre"
     ],
     "knowsLanguage": ["pt", "en"],
-    "knowsAbout": ["PHP", "Laravel", "Symfony", "React", "Next.js", "JavaScript", "AWS", "Docker", "GitLab", "PostgreSQL", "MariaDB", "REST APIs", "SOAP APIs", "Stripe", "ClearAccept", "Tailwind", "Figma", "UI Design", "AI-assisted development", "Agentic development", "AI integrations"],
+    "knowsAbout": ["PHP", "Laravel", "Symfony", "React", "Next.js", "JavaScript", "AWS", "Docker", "GitLab", "PostgreSQL", "MariaDB", "REST APIs", "SOAP APIs", "Stripe", "ClearAccept", "Tailwind", "Figma", "UI Design", "TypeScript", "Livewire", "Tailwind CSS", "Alpine.js", "Pest", "Playwright", "Laravel Vapor", "GitHub Actions", "Design systems", "AI-assisted development", "Agentic development", "AI integrations"],
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "Instituto Federal do Paraná (IFPR)" },
       { "@type": "CollegeOrUniversity", "name": "Universidade Positivo" },
       { "@type": "EducationalOrganization", "name": "City College Southampton" }
     ],
-    "award": ["Lixo Amigo / Trash Friend 2018 — Londrina", "Hackathon Health Tech 2018"]
+    "award": ["1st Place Team, Space Apps Challenge Hackathon Brazil 2018", "3rd Place Team, Health Tech Hackathon Brazil 2018", "Lixo Amigo / Trash Friend 2018 — Londrina"]
   }
   </script>
 
@@ -138,6 +138,23 @@
     body.view-human .copy:active { translate: 0 4px; box-shadow: none; }
     @media (max-width: 560px) { body.view-human .copy { font-size: 14px; padding: 5px 14px; } }
     .tabs button:hover, .theme:hover { color: var(--ink); }
+    /* Download PDF: icon-only button */
+    .dl {
+      display: inline-grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; padding: 0;
+      color: var(--accent); background: var(--accent-soft); cursor: pointer;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 6px;
+    }
+    .dl:hover { border-color: var(--accent); }
+    .dl[aria-busy="true"] { opacity: .6; cursor: progress; }
+    body.view-human .dl {
+      width: 42px; height: 42px; border-radius: 50%; color: #101011; background: #FFC2B6;
+      border: 2px solid var(--h-moldura, #101011); box-shadow: 0 4px 0 0 var(--h-moldura, #101011);
+      transition: translate .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s cubic-bezier(.22, 1, .36, 1);
+    }
+    body.view-human .dl svg { width: 18px; height: 18px; }
+    body.view-human .dl:hover { translate: 0 1px; box-shadow: 0 3px 0 0 var(--h-moldura, #101011); }
+    body.view-human .dl:active { translate: 0 4px; box-shadow: none; }
+    @media (max-width: 720px) { body.view-human .dl { width: 36px; height: 36px; } }
 
     /* Document */
     main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
@@ -349,6 +366,8 @@
     .raia .num { font: 600 17px/1 var(--mont); color: var(--apoio); }
     .raia h3 { font: 600 clamp(18px, 1.7vw, 24px)/1.28 var(--mont); margin: 0; color: var(--tinta); }
     .raia .onde { font: 400 16px/1.45 var(--ques); color: var(--apoio); margin-top: 4px; }
+    .raia h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .raia h3 a:hover { color: var(--roxo-forte); }
     .raia .quando { margin-left: 4px; }
     .ico {
       width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
@@ -369,6 +388,8 @@
     }
     .raia .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .raia .sub-papel { font: 600 17px/1.3 var(--mont); color: var(--tinta); margin: 18px 0 8px; }
+    .raia .intro { font: 400 17px/1.5 var(--ques); color: var(--corpo); margin: 0 0 14px; }
+    .raia--destaque .intro { color: var(--sobre-cor); }
     .raia .sub-papel:first-child { margin-top: 0; }
     /* Highlight lane: current role */
     .raia--destaque summary, .raia--destaque .corpo-raia { background: var(--verde-claro); }
@@ -533,6 +554,7 @@
         <button role="tab" aria-selected="false" data-view="human" data-hash="human">Human view</button>
       </div>
       <button class="copy" id="copy-md" type="button" aria-label="Copy markdown CV"><svg class="copy-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span class="copy-label">Copy<span class="copy-long"> markdown</span></span></button>
+      <button class="dl" id="download-pdf" type="button" aria-label="Download CV as PDF" title="Download CV (PDF)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></button>
       <button class="theme" id="theme" type="button" aria-label="Toggle light or dark theme">◐</button>
     </div>
   </nav>
@@ -560,16 +582,24 @@
             <summary>
               <span class="num">01</span>
               <div>
-                <h3>Full Stack Developer · Invyte Partners Ltd</h3>
-                <p class="onde">Brighton, England, UK <span class="tag quando">Sep 2025 – Present</span></p>
+                <h3>Full Stack Developer · <a href="https://invyte.co.uk/" target="_blank" rel="noopener">Invyte Partners Ltd</a></h3>
+                <p class="onde">Brighton, England, UK <span class="tag quando">Aug 2025 – Present</span></p>
               </div>
               <span class="ico" aria-hidden="true">+</span>
             </summary>
             <div class="corpo-raia">
+              <p class="intro">Full-stack developer in Invyte's event technology team, building the web platforms behind corporate and charity events of 5,000+ guests for clients such as Spotify, Liberty Global and GroceryAid.</p>
               <ul>
-                <li>Full stack work across Laravel, React and AWS.</li>
-                <li>AI-assisted and agentic development workflows, and AI integrations.</li>
+                <li>Deliver the whole event journey, on the web and in the app: invitations, registration, guest management, organiser dashboards, CMS and check-in.</li>
+                <li>Develop design systems, UI and new features for client brands and internal products, from Figma to production.</li>
+                <li>Main contributor to EventSpace, Invyte's multi-tenant event platform, and Venue Space, a venue sourcing tool that generates client-branded proposals.</li>
+                <li>Ship with confidence: automated tests, GitHub Actions pipelines, security fixes and serverless deployment on AWS.</li>
+                <li>Work spec-first with AI-assisted tooling, turning briefs into specifications, clickable prototypes and tested features.</li>
               </ul>
+              <p class="sub-papel">Technologies</p>
+              <div class="stack"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Livewire</span><span class="tag">Jetstream</span><span class="tag">Sanctum</span><span class="tag">Bouncer (RBAC)</span><span class="tag">Stancl Tenancy</span><span class="tag">MySQL</span><span class="tag">Blade</span><span class="tag">Tailwind CSS</span><span class="tag">Alpine.js</span><span class="tag">Flowbite</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Vite</span><span class="tag">Keystatic CMS</span><span class="tag">Fumadocs (MDX)</span><span class="tag">DomPDF</span><span class="tag">PhpPresentation</span><span class="tag">Laravel Excel</span><span class="tag">Pest</span><span class="tag">PHPUnit</span><span class="tag">Playwright</span><span class="tag">Larastan (PHPStan)</span><span class="tag">Laravel Pint</span><span class="tag">Laravel Vapor (AWS Lambda, S3)</span><span class="tag">GitHub Actions</span><span class="tag">Sentry</span><span class="tag">Laravel Pulse</span><span class="tag">Figma</span><span class="tag">Design systems</span><span class="tag">Jira</span><span class="tag">Git/GitHub</span><span class="tag">Claude Code</span><span class="tag">OpenSpec</span><span class="tag">Spec Kit</span></div>
+              <p class="sub-papel">Clients</p>
+              <div class="stack"><span class="tag">Rocco Forte Hotels</span><span class="tag">TikTok</span><span class="tag">LinkedIn</span><span class="tag">Seen Presents</span><span class="tag">Spotify</span><span class="tag">London Stock Exchange</span><span class="tag">Liberty Global</span><span class="tag">Mazda</span><span class="tag">HAVAS</span><span class="tag">M&amp;C Saatchi</span><span class="tag">Zoe</span><span class="tag">Virgin Media O2</span><span class="tag">N Festival</span><span class="tag">BK</span><span class="tag">M&amp;S</span><span class="tag">Polkadot</span><span class="tag">Broadwick Live</span><span class="tag">Glasgow 2014</span><span class="tag">Oxford Leadership</span><span class="tag">GroceryAid</span><span class="tag">Joseph Joseph</span><span class="tag">EE</span><span class="tag">FreeWheel</span><span class="tag">Black Pepper</span><span class="tag">Evident</span><span class="tag">Barcode Festival</span><span class="tag">Clifford Chance</span><span class="tag">Heaps + Stacks</span><span class="tag">White Fox</span><span class="tag">Zayo Europe</span></div>
             </div>
           </details>
 
@@ -577,18 +607,21 @@
             <summary>
               <span class="num">02</span>
               <div>
-                <h3>Web Freelancer · dallatorre.dev</h3>
-                <p class="onde">Remote, worldwide <span class="tag quando">Dec 2022 – Nov 2026</span></p>
+                <h3>Freelance Web Designer &amp; Developer · <a href="https://dallatorre.dev/" target="_blank" rel="noopener">dallatorre.dev</a></h3>
+                <p class="onde">London, England, UK <span class="tag quando">Dec 2022 – Nov 2026</span></p>
               </div>
               <span class="ico" aria-hidden="true">+</span>
             </summary>
             <div class="corpo-raia">
+              <p class="intro">Freelance web designer and developer for small businesses and agencies: websites delivered in days, not months, at a fixed scope and price.</p>
               <ul>
-                <li>Built dynamic websites and web apps for clients across many platforms.</li>
-                <li>Ran clear client meetings and regular updates to keep stakeholders informed.</li>
-                <li>Focused on listening to customers to understand what they really need.</li>
+                <li>Built bespoke landing pages, company websites, e-commerce shops and AI-powered apps, plus redesigns and monthly website care.</li>
+                <li>Clients approve the scope, the design and a staging link before anything goes live.</li>
+                <li>Five-step process: brief, Figma design, build, testing on real devices, then handover with domain, HTTPS and full access.</li>
+                <li>Ran a 4-hour workshop teaching developers to freelance, from client brief to live site, including pricing, with a toolkit they keep.</li>
+                <li>Projects delivered for Bamboo Engineers, Encontro Tech UK, Consorflex, Avatar 10X, Evogate Automation and Sonhe Alto.</li>
               </ul>
-              <div class="stack"><span class="tag">PHP</span><span class="tag">JavaScript</span><span class="tag">HTML &amp; CSS</span><span class="tag">Bootstrap</span><span class="tag">Ajax</span><span class="tag">jQuery</span><span class="tag">MVC</span><span class="tag">WordPress</span><span class="tag">PrestaShop</span><span class="tag">Figma</span></div>
+              <div class="stack"><span class="tag">Laravel</span><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">WordPress</span><span class="tag">PrestaShop</span><span class="tag">PHP</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Figma</span><span class="tag">Claude</span></div>
             </div>
           </details>
 
@@ -596,17 +629,18 @@
             <summary>
               <span class="num">03</span>
               <div>
-                <h3>PHP Developer · Giftpro</h3>
+                <h3>PHP Developer · <a href="https://giftpro.co.uk/" target="_blank" rel="noopener">Giftpro</a></h3>
                 <p class="onde">Lymington, England, UK <span class="tag quando">Oct 2022 – Dec 2024</span></p>
               </div>
               <span class="ico" aria-hidden="true">+</span>
             </summary>
             <div class="corpo-raia">
               <ul>
-                <li>Developed features for a hospitality platform: delivery methods, invoicing and the ClearAccept payment integration.</li>
-                <li>Used AWS to improve scalability, security and performance.</li>
+                <li>Built bespoke e-commerce for hospitality brands: gift vouchers, event tickets and digital products, sold through custom-branded storefronts with third-party API integrations.</li>
+                <li>Shipped platform features end to end: new delivery methods, invoicing and billing, and payments through Stripe and ClearAccept.</li>
+                <li>Used AWS to make the platform faster, more secure and ready to scale.</li>
               </ul>
-              <div class="stack"><span class="tag">PHP (OOP)</span><span class="tag">Symfony</span><span class="tag">REST APIs</span><span class="tag">MVC</span><span class="tag">JavaScript</span><span class="tag">Ajax</span><span class="tag">DataTables</span><span class="tag">MariaDB</span><span class="tag">Git/GitHub</span><span class="tag">DigitalOcean</span><span class="tag">Cloudflare</span><span class="tag">AWS</span></div>
+              <div class="stack"><span class="tag">PHP (OOP)</span><span class="tag">Symfony</span><span class="tag">REST APIs</span><span class="tag">MVC</span><span class="tag">JavaScript</span><span class="tag">Ajax</span><span class="tag">jQuery</span><span class="tag">SCSS</span><span class="tag">DataTables</span><span class="tag">MariaDB</span><span class="tag">Git/GitHub</span><span class="tag">BitBucket</span><span class="tag">Datadog</span><span class="tag">DigitalOcean</span><span class="tag">Cloudflare</span><span class="tag">AWS</span></div>
             </div>
           </details>
 
@@ -614,18 +648,19 @@
             <summary>
               <span class="num">04</span>
               <div>
-                <h3>Associate Software Engineer · Cardstream</h3>
+                <h3>Associate Software Engineer · <a href="https://cardstream.com/" target="_blank" rel="noopener">Cardstream</a></h3>
                 <p class="onde">Taunton, England, UK <span class="tag quando">Apr 2021 – Oct 2022</span></p>
               </div>
               <span class="ico" aria-hidden="true">+</span>
             </summary>
             <div class="corpo-raia">
               <ul>
-                <li>Payment gateway work: REST and SOAP API integrations.</li>
-                <li>3-D Secure versions 1, 2.1 and 2.2 for secure payment processing.</li>
-                <li>Maintenance and unit testing across the development lifecycle, with Docker-based workflows.</li>
+                <li>Worked on a white-label payment gateway that lets partners offer payments under their own brand, connecting card schemes, acquirers and payment service providers.</li>
+                <li>Built and maintained REST and SOAP API integrations with payment partners.</li>
+                <li>Implemented 3-D Secure (versions 1, 2.1 and 2.2) to keep card payments secure and in line with Strong Customer Authentication.</li>
+                <li>Kept the platform reliable through unit testing, ongoing maintenance and Docker-based workflows.</li>
               </ul>
-              <div class="stack"><span class="tag">PHP (OOP)</span><span class="tag">JavaScript</span><span class="tag">Regex</span><span class="tag">Ajax</span><span class="tag">MVC</span><span class="tag">HTML &amp; CSS</span><span class="tag">Docker</span></div>
+              <div class="stack"><span class="tag">PHP (OOP)</span><span class="tag">JavaScript</span><span class="tag">Regex</span><span class="tag">Ajax</span><span class="tag">MVC</span><span class="tag">HTML &amp; CSS</span><span class="tag">Node.js</span><span class="tag">MariaDB</span><span class="tag">WordPress</span><span class="tag">Docker</span><span class="tag">GitLab</span><span class="tag">Jira</span></div>
             </div>
           </details>
 
@@ -633,7 +668,7 @@
             <summary>
               <span class="num">05</span>
               <div>
-                <h3>UniFil · Centro Universitário Filadélfia</h3>
+                <h3>UniFil · <a href="https://unifil.br/" target="_blank" rel="noopener">Centro Universitário Filadélfia</a></h3>
                 <p class="onde">Londrina, Paraná, Brazil <span class="tag quando">Mar 2018 – Jan 2020</span></p>
               </div>
               <span class="ico" aria-hidden="true">+</span>
@@ -641,13 +676,13 @@
             <div class="corpo-raia">
               <p class="sub-papel">Associate Developer · Jun 2019 – Jan 2020</p>
               <ul>
-                <li>Moved from administration into software development at the university.</li>
+                <li>Moved from administration into the university's development team, working on internal systems with Oracle and PL/SQL.</li>
               </ul>
               <div class="stack"><span class="tag">Visual Basic</span><span class="tag">PL/SQL</span><span class="tag">Oracle</span><span class="tag">Java</span><span class="tag">JavaScript</span></div>
               <p class="sub-papel">Administrative Assistant · Mar 2018 – Jul 2019</p>
               <ul>
-                <li>Handled student financial matters, enrolment, protocol management and FIES eligibility checks.</li>
-                <li>Negotiated fair solutions for students within the institution's policies.</li>
+                <li>Supported students with finance, enrolment, protocols and FIES (student loan) eligibility checks.</li>
+                <li>Negotiated fair payment solutions for students within the university's policies.</li>
               </ul>
             </div>
           </details>
@@ -656,16 +691,32 @@
             <summary>
               <span class="num">06</span>
               <div>
-                <h3>Service Desk Expert · Atos IT Services</h3>
+                <h3>Service Desk Expert · <a href="https://www.atos.ai/uk-en" target="_blank" rel="noopener">Atos IT Services</a></h3>
                 <p class="onde">Londrina, Paraná, Brazil <span class="tag quando">Feb 2016 – Jan 2018</span></p>
               </div>
               <span class="ico" aria-hidden="true">+</span>
             </summary>
             <div class="corpo-raia">
               <ul>
-                <li>Diagnosed and fixed hardware and software issues for end users.</li>
-                <li>Incident management: triage, prioritisation and escalation to keep service levels high.</li>
-                <li>Customer support with clear instructions and hands-on help.</li>
+                <li>Supported end users for a global IT services company, diagnosing and fixing hardware and software issues.</li>
+                <li>Managed incidents from triage to escalation, prioritising to keep service levels high.</li>
+                <li>Turned technical problems into clear instructions and hands-on help for customers.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="raia">
+            <summary>
+              <span class="num">07</span>
+              <div>
+                <h3>Computing Instructor (volunteer) · <a href="https://jci.cc/" target="_blank" rel="noopener">JCI Brazil</a></h3>
+                <p class="onde">Brazil <span class="tag quando">Jun 2018 – Dec 2018</span></p>
+              </div>
+              <span class="ico" aria-hidden="true">+</span>
+            </summary>
+            <div class="corpo-raia">
+              <ul>
+                <li>Taught older adults about technology, information security and more, sharing my knowledge and watching them learn.</li>
               </ul>
             </div>
           </details>
@@ -682,15 +733,18 @@
         </header>
         <div class="painel">
           <div class="grade">
-            <div class="cor c-verde"><h3>AI</h3><div class="tags"><span class="tag">AI-assisted development</span><span class="tag">Agentic development</span><span class="tag">AI integrations</span></div></div>
-            <div class="cor c-lilas"><h3>Backend</h3><div class="tags"><span class="tag">PHP (OOP)</span><span class="tag">Laravel</span><span class="tag">Symfony</span><span class="tag">REST &amp; SOAP</span><span class="tag">MVC</span><span class="tag">Java</span></div></div>
-            <div class="cor c-pessego"><h3>Frontend</h3><div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">Ajax</span><span class="tag">HTML &amp; CSS</span><span class="tag">Tailwind</span><span class="tag">Bootstrap</span><span class="tag">DataTables</span></div></div>
-            <div class="cor c-verde-medio"><h3>Data</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MariaDB</span><span class="tag">MySQL</span><span class="tag">Oracle</span><span class="tag">PL/SQL</span></div></div>
-            <div class="cor c-roxo"><h3>Cloud &amp; DevOps</h3><div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">DigitalOcean</span><span class="tag">Cloudflare</span><span class="tag">Git &amp; GitHub</span><span class="tag">GitLab</span></div></div>
-            <div class="cor c-laranja"><h3>Payments</h3><div class="tags"><span class="tag">Stripe</span><span class="tag">ClearAccept</span></div></div>
-            <div class="cor c-verde-claro"><h3>CMS &amp; e-commerce</h3><div class="tags"><span class="tag">WordPress</span><span class="tag">PrestaShop</span></div></div>
-            <div class="cor c-lilas"><h3>Design</h3><div class="tags"><span class="tag">Figma</span><span class="tag">UI Design</span></div></div>
-            <div class="cor c-pessego"><h3>Support</h3><div class="tags"><span class="tag">Unit testing</span><span class="tag">Technical support</span><span class="tag">Incident management</span></div></div>
+            <div class="cor c-verde"><h3>AI</h3><div class="tags"><span class="tag">AI-assisted &amp; agentic development</span><span class="tag">AI integrations</span><span class="tag">Claude Code</span><span class="tag">OpenSpec</span><span class="tag">Spec Kit</span></div></div>
+            <div class="cor c-lilas"><h3>Backend</h3><div class="tags"><span class="tag">PHP (OOP)</span><span class="tag">Laravel</span><span class="tag">Livewire</span><span class="tag">Jetstream</span><span class="tag">Sanctum</span><span class="tag">Bouncer (RBAC)</span><span class="tag">Stancl Tenancy</span><span class="tag">Symfony</span><span class="tag">Node.js</span><span class="tag">REST &amp; SOAP APIs</span><span class="tag">MVC</span><span class="tag">Java</span><span class="tag">Python</span></div></div>
+            <div class="cor c-pessego"><h3>Frontend</h3><div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Blade</span><span class="tag">Alpine.js</span><span class="tag">Tailwind CSS</span><span class="tag">Flowbite</span><span class="tag">Vite</span><span class="tag">jQuery</span><span class="tag">Ajax</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SCSS</span><span class="tag">Bootstrap</span><span class="tag">DataTables</span></div></div>
+            <div class="cor c-verde-medio"><h3>Data</h3><div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">MariaDB</span><span class="tag">Oracle</span><span class="tag">PL/SQL</span><span class="tag">MongoDB</span></div></div>
+            <div class="cor c-laranja"><h3>Testing &amp; quality</h3><div class="tags"><span class="tag">Pest</span><span class="tag">PHPUnit</span><span class="tag">Playwright</span><span class="tag">Larastan (PHPStan)</span><span class="tag">Laravel Pint</span></div></div>
+            <div class="cor c-roxo"><h3>Cloud &amp; DevOps</h3><div class="tags"><span class="tag">AWS</span><span class="tag">Laravel Vapor (AWS Lambda, S3)</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">DigitalOcean</span><span class="tag">Cloudflare</span><span class="tag">Linux</span><span class="tag">Sentry</span><span class="tag">Laravel Pulse</span><span class="tag">Datadog</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">GitLab</span><span class="tag">BitBucket</span></div></div>
+            <div class="cor c-verde-claro"><h3>Content &amp; documents</h3><div class="tags"><span class="tag">Keystatic CMS</span><span class="tag">Fumadocs (MDX)</span><span class="tag">DomPDF</span><span class="tag">PhpPresentation</span><span class="tag">Laravel Excel</span></div></div>
+            <div class="cor c-pessego"><h3>CMS &amp; e-commerce</h3><div class="tags"><span class="tag">WordPress</span><span class="tag">PrestaShop</span></div></div>
+            <div class="cor c-lilas"><h3>Payments</h3><div class="tags"><span class="tag">Stripe</span><span class="tag">ClearAccept</span></div></div>
+            <div class="cor c-verde-medio"><h3>Design</h3><div class="tags"><span class="tag">Figma</span><span class="tag">UI design</span><span class="tag">Design systems</span></div></div>
+            <div class="cor c-verde"><h3>Project tools</h3><div class="tags"><span class="tag">Jira</span><span class="tag">ClickUp</span></div></div>
+            <div class="cor c-roxo"><h3>Support</h3><div class="tags"><span class="tag">Technical support</span><span class="tag">Incident management</span></div></div>
           </div>
         </div>
       </div>
@@ -716,6 +770,10 @@
             <div class="cor c-pessego">
               <h3>Certifications</h3>
               <ul class="lista">
+                <li><strong>AWS Cloud Practitioner Essentials</strong><span class="ano">2024</span></li>
+                <li><strong>React.js</strong><span class="ano">2023</span></li>
+                <li><strong>Advanced Level Development in PHP</strong><span class="ano">2020</span></li>
+                <li><strong>Advanced Web Designer</strong><span class="ano">2018</span></li>
                 <li><strong>Laravel Course</strong></li>
                 <li><strong>Create a REST API using basic PHP with Token Authentication</strong></li>
                 <li><strong>UK Driving Licence</strong></li>
@@ -724,8 +782,9 @@
             <div class="cor c-laranja">
               <h3>Honours &amp; awards</h3>
               <ul class="lista">
+                <li><strong>1st Place Team · Space Apps Challenge Hackathon</strong>Brazil · <span class="ano">2018</span></li>
+                <li><strong>3rd Place Team · Health Tech Hackathon</strong>Brazil · <span class="ano">2018</span></li>
                 <li><strong>Lixo Amigo / Trash Friend</strong>Londrina · <span class="ano">2018</span></li>
-                <li><strong>Hackathon Health Tech</strong><span class="ano">2018</span></li>
               </ul>
             </div>
             <div class="cor c-lilas">
@@ -787,14 +846,14 @@
 <span class="k">name:</span> <span class="v">Eduardo Dalla Torre</span>
 <span class="k">role:</span> <span class="v">Full Stack Developer</span>
 <span class="k">location:</span> <span class="v">Southampton, UK</span>
-<span class="k">updated:</span> <span class="v">2026-12-04</span>
+<span class="k">updated:</span> <span class="v">2026-12-05</span>
 ---</pre>
 
       <header class="hero">
         <img src="img/eduardo-illustration.jpg?v=20261204" alt="Illustrated portrait of Eduardo Dalla Torre" width="96" height="96">
         <div>
           <h1><span class="md">#</span>Eduardo Dalla Torre</h1>
-          <p class="headline"><strong>Full Stack Developer</strong> · AI-Assisted &amp; Agentic Development · Laravel, React, AWS · AI Integrations</p>
+          <p class="headline" data-pdf="Full Stack Developer · AI-Assisted &amp; Agentic Development"><strong>Full Stack Developer</strong> · AI-Assisted &amp; Agentic Development · Laravel, React, AWS · AI Integrations</p>
           <p class="meta">Southampton, England, UK · Portuguese &amp; English</p>
         </div>
       </header>
@@ -809,10 +868,8 @@
       <section id="summary">
         <h2><span class="md">##</span>Summary</h2>
         <div class="callout">
-          <p>Full stack developer with 5+ years building web platforms in the UK, specialising in PHP (Laravel, Symfony), React and AWS, with a background in payments (3DS, payment gateways) and hospitality software. Now focused on <strong>AI-assisted and agentic development</strong> and AI integrations.</p>
+          <p>Full stack developer with <span class="anos-tech">10</span> years in tech, building web platforms in the UK with Laravel, React and AWS. Background in payments (3-D Secure, payment gateways), hospitality and event technology, and now focused on <strong>AI-assisted and agentic development</strong> and AI integrations.</p>
         </div>
-        <p>After graduating in Business Administration, I moved into software: I studied Systems Analysis and Development and took part in hackathons and bootcamps to meet people and practise coding. I enjoy learning new technologies and sharing knowledge. I work mostly on the web and have started building mobile apps.</p>
-        <p>When I'm not programming, I enjoy dancing, watching movies and cycling.</p>
       </section>
 
       <hr>
@@ -820,58 +877,92 @@
       <section id="experience">
         <h2><span class="md">##</span>Experience</h2>
 
-        <h3><span class="md">###</span>Full Stack Developer <span class="org">— Invyte Partners Ltd</span></h3>
-        <p class="when-line"><span class="when">Sep 2025 – Present</span> · Brighton, England, UK</p>
+        <h3><span class="md">###</span>Full Stack Developer <span class="org">— <a href="https://invyte.co.uk/" target="_blank" rel="noopener">Invyte Partners Ltd</a></span></h3>
+        <p class="when-line"><span class="when">Aug 2025 – Present</span> · Brighton, England, UK</p>
+        <p class="desc">Full-stack developer in Invyte's event technology team, building the web platforms behind corporate and charity events of 5,000+ guests for clients such as Spotify, Liberty Global and GroceryAid.</p>
         <ul>
-          <li>Full stack work across Laravel, React and AWS</li>
-          <li>AI-assisted and agentic development workflows; AI integrations</li>
+          <li>Deliver the whole event journey, on the web and in the app: invitations, registration, guest management, organiser dashboards, CMS and check-in</li>
+          <li>Develop design systems, UI and new features for client brands and internal products, from Figma to production</li>
+          <li>Main contributor to <strong>EventSpace</strong>, Invyte's multi-tenant event platform, and <strong>Venue Space</strong>, a venue sourcing tool that generates client-branded proposals</li>
+          <li>Ship with confidence: automated tests, GitHub Actions pipelines, security fixes and serverless deployment on AWS</li>
+          <li>Work spec-first with AI-assisted tooling, turning briefs into specifications, clickable prototypes and tested features</li>
+        </ul>
+        <p class="sub">Technologies</p>
+        <ul>
+          <li><strong>Back end:</strong> PHP, Laravel, Livewire, Jetstream, Sanctum, Bouncer (RBAC), Stancl Tenancy, MySQL</li>
+          <li><strong>Front end:</strong> Blade, Tailwind CSS, Alpine.js, Flowbite, JavaScript, TypeScript, React, Next.js, Vite</li>
+          <li><strong>Content and documents:</strong> Keystatic CMS, Fumadocs (MDX), DomPDF, PhpPresentation, Laravel Excel</li>
+          <li><strong>Testing and quality:</strong> Pest, PHPUnit, Playwright, Larastan (PHPStan), Laravel Pint</li>
+          <li><strong>Cloud and DevOps:</strong> Laravel Vapor (AWS Lambda, S3), GitHub Actions, Sentry, Laravel Pulse</li>
+          <li><strong>Design and workflow:</strong> Figma, design systems, Jira, Git/GitHub, Claude Code, OpenSpec, Spec Kit</li>
+        </ul>
+        <p class="sub">Clients</p>
+        <ul>
+          <li>Events and platforms delivered for Rocco Forte Hotels, TikTok, LinkedIn, Seen Presents, Spotify, London Stock Exchange, Liberty Global, Mazda, HAVAS, M&amp;C Saatchi, Zoe, Virgin Media O2, N Festival, BK, M&amp;S, Polkadot, Broadwick Live, Glasgow 2014, Oxford Leadership, GroceryAid, Joseph Joseph, EE, FreeWheel, Black Pepper, Evident, Barcode Festival, Clifford Chance, Heaps + Stacks, White Fox, Zayo Europe</li>
         </ul>
 
-        <h3><span class="md">###</span>Web Freelancer <span class="org">— dallatorre.dev</span></h3>
-        <p class="when-line"><span class="when">Dec 2022 – Nov 2026</span> · Remote, worldwide</p>
+        <h3><span class="md">###</span>Freelance Web Designer &amp; Developer <span class="org">— <a href="https://dallatorre.dev/" target="_blank" rel="noopener">dallatorre.dev</a></span></h3>
+        <p class="when-line"><span class="when">Dec 2022 – Nov 2026</span> · London, England, UK</p>
+        <p class="desc">Freelance web designer and developer for small businesses and agencies: websites delivered in days, not months, at a fixed scope and price.</p>
         <ul>
-          <li>Built dynamic websites and web apps for clients across many platforms</li>
-          <li>Stack: PHP, JavaScript, HTML, CSS, Bootstrap, Ajax, jQuery, MVC, WordPress, PrestaShop, Figma</li>
-          <li>Ran clear client meetings and regular updates to keep stakeholders informed</li>
-          <li>Focused on listening to customers to understand what they really need</li>
+          <li>Built bespoke landing pages, company websites, e-commerce shops and AI-powered apps, plus redesigns and monthly website care</li>
+          <li>Clients approve the scope, the design and a staging link before anything goes live</li>
+          <li>Five-step process: brief, Figma design, build, testing on real devices, then handover with domain, HTTPS and full access</li>
+          <li>Ran a 4-hour workshop teaching developers to freelance, from client brief to live site, including pricing, with a toolkit they keep</li>
+          <li>Projects delivered for Bamboo Engineers, Encontro Tech UK, Consorflex, Avatar 10X, Evogate Automation and Sonhe Alto</li>
+          <li>Stack: Laravel, React, Tailwind CSS, WordPress, PrestaShop, PHP, JavaScript, HTML, CSS, Figma, Claude</li>
         </ul>
 
-        <h3><span class="md">###</span>PHP Developer <span class="org">— Giftpro</span></h3>
+        <h3><span class="md">###</span>PHP Developer <span class="org">— <a href="https://giftpro.co.uk/" target="_blank" rel="noopener">Giftpro</a></span></h3>
         <p class="when-line"><span class="when">Oct 2022 – Dec 2024</span> · Lymington, England, UK</p>
         <ul>
-          <li>Developed features for a hospitality platform: delivery methods, invoicing and the <strong>ClearAccept</strong> payment integration</li>
-          <li>Used AWS to improve scalability, security and performance</li>
-          <li>Stack: PHP (OOP), Symfony, REST APIs, MVC, JavaScript, Ajax, DataTables, MariaDB, Git/GitHub, DigitalOcean, Cloudflare, AWS</li>
+          <li>Built bespoke e-commerce for hospitality brands: gift vouchers, event tickets and digital products, sold through custom-branded storefronts with third-party API integrations</li>
+          <li>Shipped platform features end to end: new delivery methods, invoicing and billing, and payments through <strong>Stripe</strong> and <strong>ClearAccept</strong></li>
+          <li>Used AWS to make the platform faster, more secure and ready to scale</li>
+          <li>Stack: PHP (OOP), Symfony, REST APIs, MVC, JavaScript, jQuery, Ajax, DataTables, HTML, CSS, SCSS, MariaDB, SQL, Git/GitHub, BitBucket, Datadog, DigitalOcean, Cloudflare, AWS</li>
         </ul>
 
-        <h3><span class="md">###</span>Associate Software Engineer <span class="org">— Cardstream</span></h3>
+        <h3><span class="md">###</span>Associate Software Engineer <span class="org">— <a href="https://cardstream.com/" target="_blank" rel="noopener">Cardstream</a></span></h3>
         <p class="when-line"><span class="when">Apr 2021 – Oct 2022</span> · Taunton, England, UK</p>
         <ul>
-          <li>Payment gateway work: REST and SOAP API integrations</li>
-          <li><strong>3-D Secure</strong> versions 1, 2.1 and 2.2 for secure payment processing</li>
-          <li>Maintenance and unit testing across the development lifecycle; Docker-based workflows</li>
-          <li>Stack: PHP (OOP), JavaScript, Regex, Ajax, MVC, HTML, CSS</li>
+          <li>Worked on a white-label payment gateway that lets partners offer payments under their own brand, connecting card schemes, acquirers and payment service providers</li>
+          <li>Built and maintained REST and SOAP API integrations with payment partners</li>
+          <li>Implemented <strong>3-D Secure</strong> (versions 1, 2.1 and 2.2) to keep card payments secure and in line with Strong Customer Authentication</li>
+          <li>Kept the platform reliable through unit testing, ongoing maintenance and Docker-based workflows</li>
+          <li>Stack: PHP (OOP), JavaScript, jQuery, Node.js, Regex, Ajax, MVC, HTML, CSS, MariaDB, WordPress, Docker, Git, GitHub, GitLab, Jira</li>
         </ul>
 
-        <h3><span class="md">###</span>UniFil <span class="org">— Centro Universitário Filadélfia</span></h3>
+        <h3><span class="md">###</span>UniFil <span class="org">— <a href="https://unifil.br/" target="_blank" rel="noopener">Centro Universitário Filadélfia</a></span></h3>
         <p class="when-line"><span class="when">Mar 2018 – Jan 2020</span> · Londrina, Paraná, Brazil</p>
         <p class="sub">Associate Developer <span class="when">Jun 2019 – Jan 2020</span></p>
         <ul>
-          <li>Moved from administration into software development at the university</li>
+          <li>Moved from administration into the university's development team, working on internal systems with Oracle and PL/SQL</li>
           <li>Stack: Visual Basic, PL/SQL, Oracle, Java, JavaScript</li>
         </ul>
         <p class="sub">Administrative Assistant <span class="when">Mar 2018 – Jul 2019</span></p>
         <ul>
-          <li>Handled student financial matters, enrolment, protocol management and FIES eligibility checks</li>
-          <li>Negotiated fair solutions for students within the institution's policies</li>
+          <li>Supported students with finance, enrolment, protocols and FIES (student loan) eligibility checks</li>
+          <li>Negotiated fair payment solutions for students within the university's policies</li>
         </ul>
 
-        <h3><span class="md">###</span>Service Desk Expert <span class="org">— Atos IT Services</span></h3>
+        <h3><span class="md">###</span>Service Desk Expert <span class="org">— <a href="https://www.atos.ai/uk-en" target="_blank" rel="noopener">Atos IT Services</a></span></h3>
         <p class="when-line"><span class="when">Feb 2016 – Jan 2018</span> · Londrina, Paraná, Brazil</p>
         <ul>
-          <li>Diagnosed and fixed hardware and software issues for end users</li>
-          <li>Incident management: triage, prioritisation and escalation to keep service levels high</li>
-          <li>Customer support with clear instructions and hands-on help</li>
+          <li>Supported end users for a global IT services company, diagnosing and fixing hardware and software issues</li>
+          <li>Managed incidents from triage to escalation, prioritising to keep service levels high</li>
+          <li>Turned technical problems into clear instructions and hands-on help for customers</li>
+        </ul>
+      </section>
+
+      <hr>
+
+      <section id="volunteer">
+        <h2><span class="md">##</span>Volunteer work</h2>
+
+        <h3><span class="md">###</span>Computing Instructor <span class="org">— <a href="https://jci.cc/" target="_blank" rel="noopener">JCI Brazil</a></span></h3>
+        <p class="when-line"><span class="when">Jun 2018 – Dec 2018</span> · Brazil</p>
+        <ul>
+          <li>Taught older adults about technology, information security and more, sharing my knowledge and watching them learn</li>
         </ul>
       </section>
 
@@ -883,15 +974,18 @@
           <table>
             <thead><tr><th>Area</th><th>Tools</th></tr></thead>
             <tbody>
-              <tr><td>AI</td><td>AI-assisted &amp; agentic development, AI integrations</td></tr>
-              <tr><td>Backend</td><td>PHP (OOP), Laravel, Symfony, REST &amp; SOAP APIs, MVC, Java</td></tr>
-              <tr><td>Frontend</td><td>React, Next.js, JavaScript, jQuery, Ajax, HTML, CSS, Tailwind, Bootstrap, DataTables</td></tr>
-              <tr><td>Data</td><td>PostgreSQL, MariaDB, MySQL, Oracle, PL/SQL</td></tr>
-              <tr><td>Cloud &amp; DevOps</td><td>AWS, Docker, DigitalOcean, Cloudflare, Git, GitHub, GitLab</td></tr>
-              <tr><td>Payments</td><td>Stripe, ClearAccept</td></tr>
+              <tr><td>AI</td><td>AI-assisted &amp; agentic development, AI integrations, Claude Code, OpenSpec, Spec Kit</td></tr>
+              <tr><td>Backend</td><td>PHP (OOP), Laravel, Livewire, Jetstream, Sanctum, Bouncer (RBAC), Stancl Tenancy, Symfony, Node.js, REST &amp; SOAP APIs, MVC, Java, Python</td></tr>
+              <tr><td>Frontend</td><td>React, Next.js, TypeScript, JavaScript, Blade, Alpine.js, Tailwind CSS, Flowbite, Vite, jQuery, Ajax, HTML, CSS, SCSS, Bootstrap, DataTables</td></tr>
+              <tr><td>Data</td><td>MySQL, PostgreSQL, MariaDB, Oracle, PL/SQL, MongoDB</td></tr>
+              <tr><td>Testing &amp; quality</td><td>Pest, PHPUnit, Playwright, Larastan (PHPStan), Laravel Pint</td></tr>
+              <tr><td>Cloud &amp; DevOps</td><td>AWS, Laravel Vapor (AWS Lambda, S3), GitHub Actions, Docker, DigitalOcean, Cloudflare, Linux, Sentry, Laravel Pulse, Datadog, Git, GitHub, GitLab, BitBucket</td></tr>
+              <tr><td>Content &amp; documents</td><td>Keystatic CMS, Fumadocs (MDX), DomPDF, PhpPresentation, Laravel Excel</td></tr>
               <tr><td>CMS &amp; e-commerce</td><td>WordPress, PrestaShop</td></tr>
-              <tr><td>Design</td><td>Figma, UI Design</td></tr>
-              <tr><td>Other</td><td>Unit testing, technical support, incident management</td></tr>
+              <tr><td>Payments</td><td>Stripe, ClearAccept</td></tr>
+              <tr><td>Design</td><td>Figma, UI design, Design systems</td></tr>
+              <tr><td>Project tools</td><td>Jira, ClickUp</td></tr>
+              <tr><td>Support</td><td>Technical support, Incident management</td></tr>
             </tbody>
           </table>
         </div>
@@ -912,6 +1006,10 @@
         <section id="certifications">
           <h2><span class="md">##</span>Certifications</h2>
           <ul>
+            <li>AWS Cloud Practitioner Essentials — 2024</li>
+            <li>React.js — 2023</li>
+            <li>Advanced Level Development in PHP — 2020</li>
+            <li>Advanced Web Designer — 2018</li>
             <li>Laravel Course</li>
             <li>Create a REST API using basic PHP with Token Authentication</li>
             <li>UK Driving Licence</li>
@@ -920,8 +1018,9 @@
         <section id="awards">
           <h2><span class="md">##</span>Honours &amp; Awards</h2>
           <ul>
+            <li><strong>1st Place Team</strong> — Space Apps Challenge Hackathon, Brazil, 2018</li>
+            <li><strong>3rd Place Team</strong> — Health Tech Hackathon, Brazil, 2018</li>
             <li><strong>Lixo Amigo / Trash Friend</strong> — Londrina, 2018</li>
-            <li><strong>Hackathon Health Tech</strong> — 2018</li>
           </ul>
           <h2><span class="md">##</span>Languages</h2>
           <ul>
@@ -1114,5 +1213,6 @@
       });
     })();
   </script>
+  <script src="js/cv-pdf.js?v=20261205" defer></script>
 </body>
 </html>

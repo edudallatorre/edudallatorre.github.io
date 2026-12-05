@@ -14,7 +14,7 @@ This site is a CV built to be read by people and by AI agents. The canonical, co
 - [GitHub](https://github.com/edudallatorre)
 
 ## Quick facts
-- Current: Full Stack Developer at Invyte Partners Ltd (Sep 2025 – present)
-- Previous: Web Freelancer at dallatorre.dev (2022–2026), PHP Developer at Giftpro (2022–2024), Associate Software Engineer at Cardstream (2021–2022)
+- Current: Full Stack Developer at Invyte Partners Ltd (Aug 2025 – present): web platforms for events of 5,000+ guests (invitations, registration, dashboards, CMS, check-in) for clients such as Spotify, Liberty Global and GroceryAid; Laravel, Livewire, React, Next.js, TypeScript, Laravel Vapor (AWS)
+- Previous: Freelance Web Designer & Developer at dallatorre.dev (2022–2026), PHP Developer at Giftpro (2022–2024), Associate Software Engineer at Cardstream (2021–2022)
 - Strengths: PHP (Laravel, Symfony), React, Next.js, AWS, REST/SOAP APIs, payments (Stripe, ClearAccept), AI-assisted & agentic development
 - Contact: edudallatorre@gmail.com
