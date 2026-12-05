@@ -21,7 +21,7 @@ updated: 2026-12-05
 
 ## Summary
 
-Full stack developer with 10 years in tech, building web platforms in the UK with Laravel, React and AWS. Background in payments (3-D Secure, payment gateways), hospitality and event technology, and now focused on **AI-assisted and agentic development** and AI integrations.
+Full-stack developer with 10 years’ experience in the tech industry, having worked with global companies across fintech, agencies, freelance projects, events, universities and e-commerce. Currently working with AI and keeping up to date with the latest technologies and industry trends.
 
 ---
 
@@ -34,9 +34,8 @@ Full-stack developer in Invyte's event technology team, building the web platfor
 
 - Deliver the whole event journey, on the web and in the app: invitations, registration, guest management, organiser dashboards, CMS and check-in
 - Develop design systems, UI and new features for client brands and internal products, from Figma to production
-- Main contributor to **EventSpace**, Invyte's multi-tenant event platform, and **Venue Space**, a venue sourcing tool that generates client-branded proposals
-- Ship with confidence: automated tests, GitHub Actions pipelines, security fixes and serverless deployment on AWS
-- Work spec-first with AI-assisted tooling, turning briefs into specifications, clickable prototypes and tested features
+- Main contributor to **EventSpace**, Invyte's multi-tenant event platform
+- Ship with confidence: automated tests, GitHub Actions pipelines and security fixes
 
 **Technologies**
 
@@ -45,7 +44,7 @@ Full-stack developer in Invyte's event technology team, building the web platfor
 - **Content and documents:** Keystatic CMS, Fumadocs (MDX), DomPDF, PhpPresentation, Laravel Excel
 - **Testing and quality:** Pest, PHPUnit, Playwright, Larastan (PHPStan), Laravel Pint
 - **Cloud and DevOps:** Laravel Vapor (AWS Lambda, S3), GitHub Actions, Sentry, Laravel Pulse
-- **Design and workflow:** Figma, design systems, Jira, Git/GitHub, Claude Code, OpenSpec, Spec Kit
+- **Design and workflow:** Figma, design systems, Jira, Git/GitHub, Claude Code, Spec
 
 **Clients:** Rocco Forte Hotels, TikTok, LinkedIn, Seen Presents, Spotify, London Stock Exchange, Liberty Global, Mazda, HAVAS, M&C Saatchi, Zoe, Virgin Media O2, N Festival, BK, M&S, Polkadot, Broadwick Live, Glasgow 2014, Oxford Leadership, GroceryAid, Joseph Joseph, EE, FreeWheel, Black Pepper, Evident, Barcode Festival, Clifford Chance, Heaps + Stacks, White Fox, Zayo Europe
 
@@ -111,7 +110,7 @@ Freelance web designer and developer for small businesses and agencies: websites
 
 | Area | Tools |
 |---|---|
-| **AI** | AI-assisted & agentic development, AI integrations, Claude Code, OpenSpec, Spec Kit |
+| **AI** | AI-assisted & agentic development, AI integrations, Claude Code, Spec |
 | **Backend** | PHP (OOP), Laravel, Livewire, Jetstream, Sanctum, Bouncer (RBAC), Stancl Tenancy, Symfony, Node.js, REST & SOAP APIs, MVC, Java, Python |
 | **Frontend** | React, Next.js, TypeScript, JavaScript, Blade, Alpine.js, Tailwind CSS, Flowbite, Vite, jQuery, Ajax, HTML, CSS, SCSS, Bootstrap, DataTables |
 | **Data** | MySQL, PostgreSQL, MariaDB, Oracle, PL/SQL, MongoDB |
